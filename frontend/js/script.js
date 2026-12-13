@@ -46,6 +46,22 @@ const camposTexto = [
     "observacoes",
     "prazo"
 ];
+const camposFormulario = {
+    vacancyTitle: "titulo",
+    vacancyCompany: "empresa",
+    vacancyArea: "area",
+    vacancyLocation: "local",
+    vacancyContract: "contrato",
+    vacancyModality: "modalidade",
+    vacancySalary: "salario",
+    vacancyDeadline: "prazo",
+    vacancyStatus: "status",
+    vacancyDescription: "descricao",
+    vacancyResponsibilities: "responsabilidades",
+    vacancyRequirements: "requisitos",
+    vacancyBenefits: "beneficios",
+    vacancyNotes: "observacoes"
+};
 const vagasIniciais = [
     {
         id: "demo-1",
@@ -327,20 +343,9 @@ function renderizarVagas() {
 }
 
 function preencherFormulario(vaga) {
-    document.getElementById("vacancyTitle").value = vaga.titulo;
-    document.getElementById("vacancyCompany").value = vaga.empresa;
-    document.getElementById("vacancyArea").value = vaga.area;
-    document.getElementById("vacancyLocation").value = vaga.local;
-    document.getElementById("vacancyContract").value = vaga.contrato;
-    document.getElementById("vacancyModality").value = vaga.modalidade;
-    document.getElementById("vacancySalary").value = vaga.salario;
-    document.getElementById("vacancyDeadline").value = vaga.prazo;
-    document.getElementById("vacancyStatus").value = vaga.status;
-    document.getElementById("vacancyDescription").value = vaga.descricao;
-    document.getElementById("vacancyResponsibilities").value = vaga.responsabilidades;
-    document.getElementById("vacancyRequirements").value = vaga.requisitos;
-    document.getElementById("vacancyBenefits").value = vaga.beneficios;
-    document.getElementById("vacancyNotes").value = vaga.observacoes;
+    for (const [id, campo] of Object.entries(camposFormulario)) {
+        document.getElementById(id).value = vaga[campo] || "";
+    }
 }
 
 function abrirModal() {
@@ -382,23 +387,10 @@ document.addEventListener("keydown", event => {
 
 form.addEventListener("submit", event => {
     event.preventDefault();
-    const ler = id => document.getElementById(id).value.trim();
-    const dados = {
-        titulo: ler("vacancyTitle"),
-        empresa: ler("vacancyCompany"),
-        area: ler("vacancyArea"),
-        local: ler("vacancyLocation"),
-        contrato: document.getElementById("vacancyContract").value,
-        modalidade: document.getElementById("vacancyModality").value,
-        salario: ler("vacancySalary"),
-        prazo: document.getElementById("vacancyDeadline").value,
-        status: document.getElementById("vacancyStatus").value,
-        descricao: ler("vacancyDescription"),
-        responsabilidades: ler("vacancyResponsibilities"),
-        requisitos: ler("vacancyRequirements"),
-        beneficios: ler("vacancyBenefits"),
-        observacoes: ler("vacancyNotes")
-    };
+    const dados = {};
+    for (const [id, campo] of Object.entries(camposFormulario)) {
+        dados[campo] = document.getElementById(id).value.trim();
+    }
 
     if (vagaEmEdicao !== null) {
         const vaga = vagas.find(item => item.id === vagaEmEdicao);
