@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema inteligente para gerenciamento e controle de vagas.">
+    <title>Controle de Vagas | Gestão Inteligente</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-square-parking"></i>
+            </div>
+            <span>Controle<span class="logo-blue">Vagas</span></span>
+        </div>
+
+        <div class="menu-label">MENU PRINCIPAL</div>
+
+        <nav>
+            <a href="#inicio" class="menu-item active">
+                <i class="fa-solid fa-house"></i>
+                <span>Visão geral</span>
+            </a>
+
+            <a href="#vagas" class="menu-item">
+                <i class="fa-solid fa-car"></i>
+                <span>Gerenciar vagas</span>
+            </a>
+
+            <a href="#vagas" class="menu-item">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>Ocupação</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <i class="fa-solid fa-circle-question"></i>
+                <h4>Precisa de ajuda?</h4>
+                <p>Gerencie suas vagas de maneira simples e organizada.</p>
+            </div>
+
+            <div class="version">Controle de Vagas • v1.0</div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="inicio">
+
+        <header class="topbar">
+            <div>
+                <h2>Painel de controle</h2>
+                <p>Gerencie e acompanhe suas vagas em um só lugar.</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="status-online">
+                    <span></span> Sistema operacional
+                </span>
+                <div class="profile">
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div>
+                        <strong>Administrador</strong>
+                        <small>Gestor do sistema</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <span class="welcome-tag">GESTÃO INTELIGENTE</span>
+                <h1>Bem-vindo ao <span>Controle de Vagas.</span></h1>
+                <p>Tenha o controle da ocupação, disponibilidade e organização das suas vagas.</p>
+            </div>
+
+            <button class="btn-primary" id="openModal">
+                <i class="fa-solid fa-plus"></i>
+                Nova vaga
+            </button>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total de vagas</span>
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-square-parking"></i>
+                    </div>
+                </div>
+                <h2 id="totalVagas">0</h2>
+                <small>Vagas cadastradas no sistema</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Disponíveis</span>
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-check-circle"></i>
+                    </div>
+                </div>
+                <h2 id="disponiveis">0</h2>
+                <small>Vagas livres para utilização</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Ocupadas</span>
+                    <div class="stat-icon red">
+                        <i class="fa-solid fa-car"></i>
+                    </div>
+                </div>
+                <h2 id="ocupadas">0</h2>
+                <small>Vagas em utilização</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Reservadas</span>
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-bookmark"></i>
+                    </div>
+                </div>
+                <h2 id="reservadas">0</h2>
+                <small>Vagas com reserva ativa</small>
+            </div>
+
+        </section>
+
+        <section class="content-grid">
+
+            <div class="panel occupancy-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Resumo da ocupação</h3>
+                        <p>Distribuição atual das vagas</p>
+                    </div>
+                    <i class="fa-solid fa-chart-pie panel-icon"></i>
+                </div>
+
+                <div class="occupancy-content">
+                    <div class="progress-circle" id="progressCircle">
+                        <div>
+                            <strong id="occupancyPercent">0%</strong>
+                            <small>Ocupação</small>
+                        </div>
+                    </div>
+
+                    <div class="legend">
+                        <div><span class="dot green-dot"></span> Disponíveis <strong id="legendAvailable">0</strong></div>
+                        <div><span class="dot red-dot"></span> Ocupadas <strong id="legendOccupied">0</strong></div>
+                        <div><span class="dot orange-dot"></span> Reservadas <strong id="legendReserved">0</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel activity-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Informações do sistema</h3>
+                        <p>Acompanhamento em tempo real</p>
+                    </div>
+                    <i class="fa-solid fa-chart-line panel-icon"></i>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <div>
+                        <strong>Dados armazenados</strong>
+                        <small>As informações ficam salvas neste navegador.</small>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <strong>Controle organizado</strong>
+                        <small>Gerenciamento centralizado das vagas.</small>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <strong>Atualização automática</strong>
+                        <small>Indicadores atualizados conforme as alterações.</small>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel vacancies-panel" id="vagas">
+
+            <div class="panel-header vacancies-header">
+                <div>
+                    <h3>Gerenciamento de vagas</h3>
+                    <p>Consulte, pesquise e altere a situação das vagas.</p>
+                </div>
+                <button class="btn-primary small-btn" id="openModal2">
+                    <i class="fa-solid fa-plus"></i> Adicionar
+                </button>
+            </div>
+
+            <div class="filters">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Pesquisar vaga...">
+                </div>
+
+                <select id="filterStatus">
+                    <option value="todas">Todas as situações</option>
+                    <option value="disponivel">Disponíveis</option>
+                    <option value="ocupada">Ocupadas</option>
+                    <option value="reservada">Reservadas</option>
+                </select>
+            </div>
+
+            <div class="vacancies-grid" id="vacanciesGrid"></div>
+
+            <div class="empty-state" id="emptyState" hidden>
+                <i class="fa-solid fa-square-parking"></i>
+                <h3>Nenhuma vaga encontrada</h3>
+                <p>Cadastre uma nova vaga ou altere os filtros.</p>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 <strong>Controle de Vagas</strong>. Todos os direitos reservados.</p>
+            <span>Desenvolvido com <i class="fa-solid fa-heart"></i> e tecnologia.</span>
+        </footer>
+
+    </main>
+
+    <!-- MODAL DE CADASTRO -->
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+
+            <div class="modal-header">
+                <div>
+                    <h3>Cadastrar nova vaga</h3>
+                    <p>Preencha as informações abaixo.</p>
+                </div>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+
+            <form id="vacancyForm">
+                <label for="vacancyNumber">Identificação da vaga</label>
+                <input type="text" id="vacancyNumber" placeholder="Ex: V-013" required>
+
+                <label for="vacancyLocation">Localização</label>
+                <input type="text" id="vacancyLocation" placeholder="Ex: Setor A" required>
+
+                <label for="vacancyStatus">Situação</label>
+                <select id="vacancyStatus">
+                    <option value="disponivel">Disponível</option>
+                    <option value="ocupada">Ocupada</option>
+                    <option value="reservada">Reservada</option>
+                </select>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="cancelModal">Cancelar</button>
+                    <button type="submit" class="btn-primary">Cadastrar vaga</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
