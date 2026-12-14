@@ -1,0 +1,470 @@
+const modal = document.getElementById("modal");
+const form = document.getElementById("vacancyForm");
+const grid = document.getElementById("vacanciesGrid");
+const emptyState = document.getElementById("emptyState");
+const searchInput = document.getElementById("searchInput");
+const filterStatus = document.getElementById("filterStatus");
+const filterModality = document.getElementById("filterModality");
+const modalTitle = document.getElementById("modalTitle");
+const submitVacancy = document.getElementById("submitVacancy");
+const storageMessage = document.getElementById("storageMessage");
+const importData = document.getElementById("importData");
+
+const chaveArmazenamento = "controleVagasEmprego_v1";
+const statusValidos = ["aberta", "pausada", "encerrada"];
+const modalidadesValidas = ["presencial", "hibrido", "remoto"];
+const contratosValidos = ["clt", "pj", "estagio", "aprendiz", "temporario", "freelancer", "outro"];
+const nomesStatus = {
+    aberta: "Aberta",
+    pausada: "Em pausa",
+    encerrada: "Encerrada"
+};
+const nomesModalidade = {
+    presencial: "Presencial",
+    hibrido: "Híbrido",
+    remoto: "Remoto"
+};
+const nomesContrato = {
+    clt: "CLT",
+    pj: "PJ",
+    estagio: "Estágio",
+    aprendiz: "Jovem aprendiz",
+    temporario: "Temporário",
+    freelancer: "Freelancer",
+    outro: "Outro"
+};
+const camposTexto = [
+    "titulo",
+    "empresa",
+    "area",
+    "local",
+    "salario",
+    "descricao",
+    "responsabilidades",
+    "requisitos",
+    "beneficios",
+    "observacoes",
+    "prazo"
+];
+const camposFormulario = {
+    vacancyTitle: "titulo",
+    vacancyCompany: "empresa",
+    vacancyArea: "area",
+    vacancyLocation: "local",
+    vacancyContract: "contrato",
+    vacancyModality: "modalidade",
+    vacancySalary: "salario",
+    vacancyDeadline: "prazo",
+    vacancyStatus: "status",
+    vacancyDescription: "descricao",
+    vacancyResponsibilities: "responsabilidades",
+    vacancyRequirements: "requisitos",
+    vacancyBenefits: "beneficios",
+    vacancyNotes: "observacoes"
+};
+const vagasIniciais = [
+    {
+        id: "demo-1",
+        titulo: "Desenvolvedor(a) Front-end Pleno",
+        empresa: "Estúdio Aurora",
+        area: "Tecnologia",
+        local: "São Paulo, SP",
+        contrato: "clt",
+        modalidade: "hibrido",
+        salario: "R$ 6.000 a R$ 8.000",
+        prazo: "",
+        status: "aberta",
+        descricao: "Buscamos uma pessoa desenvolvedora para criar experiências web acessíveis, rápidas e fáceis de usar.",
+        responsabilidades: "Construir interfaces com JavaScript; colaborar com design e produto; revisar código.",
+        requisitos: "Experiência com HTML, CSS e JavaScript; atenção a acessibilidade e experiência do usuário.",
+        beneficios: "Vale-refeição, plano de saúde e horário flexível.",
+        observacoes: "Exemplo de demonstração — edite ou exclua este registro."
+    },
+    {
+        id: "demo-2",
+        titulo: "Assistente Administrativo",
+        empresa: "Grupo Horizonte",
+        area: "Administrativo",
+        local: "Campinas, SP",
+        contrato: "clt",
+        modalidade: "presencial",
+        salario: "R$ 2.500 a R$ 3.000",
+        prazo: "",
+        status: "aberta",
+        descricao: "Apoio às rotinas administrativas, organização de documentos e atendimento às áreas internas.",
+        responsabilidades: "Atualizar planilhas, organizar arquivos e apoiar o time financeiro.",
+        requisitos: "Ensino médio completo e conhecimento básico de planilhas.",
+        beneficios: "Vale-transporte e vale-refeição.",
+        observacoes: "Exemplo de demonstração — edite ou exclua este registro."
+    },
+    {
+        id: "demo-3",
+        titulo: "Analista de Marketing Digital",
+        empresa: "Nuvem Criativa",
+        area: "Marketing",
+        local: "Remoto",
+        contrato: "pj",
+        modalidade: "remoto",
+        salario: "A combinar",
+        prazo: "",
+        status: "pausada",
+        descricao: "Planejar campanhas digitais e acompanhar os resultados dos canais de aquisição.",
+        responsabilidades: "Criar calendários de conteúdo, analisar métricas e propor melhorias.",
+        requisitos: "Experiência com marketing digital, conteúdo e análise de dados.",
+        beneficios: "Trabalho remoto e verba anual para cursos.",
+        observacoes: "Exemplo de demonstração — edite ou exclua este registro."
+    },
+    {
+        id: "demo-4",
+        titulo: "Estágio em Recursos Humanos",
+        empresa: "Ponte Pessoas",
+        area: "Recursos Humanos",
+        local: "Curitiba, PR",
+        contrato: "estagio",
+        modalidade: "hibrido",
+        salario: "R$ 1.500",
+        prazo: "",
+        status: "encerrada",
+        descricao: "Oportunidade para apoiar os processos de recrutamento e desenvolvimento de pessoas.",
+        responsabilidades: "Agendar entrevistas, atualizar controles e apoiar ações de integração.",
+        requisitos: "Estar cursando Psicologia, Administração ou áreas relacionadas.",
+        beneficios: "Auxílio-transporte e bolsa de estudos.",
+        observacoes: "Exemplo de demonstração — edite ou exclua este registro."
+    }
+];
+
+let vagas = carregarDados();
+let vagaEmEdicao = null;
+
+function normalizarVagas(dados) {
+    if (!Array.isArray(dados)) return null;
+
+    const ids = new Set();
+    const resultado = [];
+    for (const vaga of dados) {
+        if (
+            !vaga ||
+            !(typeof vaga.id === "string" || (typeof vaga.id === "number" && Number.isFinite(vaga.id))) ||
+            typeof vaga.titulo !== "string" || !vaga.titulo.trim() ||
+            typeof vaga.empresa !== "string" || !vaga.empresa.trim() ||
+            !statusValidos.includes(vaga.status)
+        ) return null;
+
+        const id = String(vaga.id);
+        const contrato = vaga.contrato === undefined ? "outro" : vaga.contrato;
+        const modalidade = vaga.modalidade === undefined ? "presencial" : vaga.modalidade;
+        if (ids.has(id) || !contratosValidos.includes(contrato) || !modalidadesValidas.includes(modalidade)) return null;
+
+        const registro = {
+            id: vaga.id,
+            titulo: vaga.titulo.trim(),
+            empresa: vaga.empresa.trim(),
+            contrato,
+            modalidade,
+            status: vaga.status
+        };
+        for (const campo of camposTexto) {
+            if (campo === "titulo" || campo === "empresa") continue;
+            if (vaga[campo] !== undefined && typeof vaga[campo] !== "string") return null;
+            registro[campo] = (vaga[campo] || "").trim();
+        }
+        ids.add(id);
+        resultado.push(registro);
+    }
+    return resultado;
+}
+
+function carregarDados() {
+    try {
+        const dadosSalvos = localStorage.getItem(chaveArmazenamento);
+        if (dadosSalvos === null) return vagasIniciais;
+
+        const dados = normalizarVagas(JSON.parse(dadosSalvos));
+        if (!dados) throw new Error("Os dados salvos não estão em um formato válido.");
+        return dados;
+    } catch (error) {
+        console.error("Não foi possível carregar as vagas salvas.", error);
+        window.setTimeout(() => {
+            alert("Não foi possível carregar as oportunidades salvas. O sistema iniciou com exemplos; importe um backup válido para recuperar seus dados.");
+        }, 0);
+        return vagasIniciais;
+    }
+}
+
+function salvarDados() {
+    try {
+        localStorage.setItem(chaveArmazenamento, JSON.stringify(vagas));
+        storageMessage.textContent = "Salvo neste navegador.";
+        window.setTimeout(() => {
+            storageMessage.textContent = "";
+        }, 3000);
+    } catch (error) {
+        console.error("Não foi possível salvar as vagas.", error);
+        storageMessage.textContent = "Falha ao salvar. Exporte um backup e verifique o espaço disponível.";
+        alert("Não foi possível salvar os dados neste navegador. Exporte um backup e verifique o espaço disponível.");
+    }
+}
+
+function atualizarPainel() {
+    const total = vagas.length;
+    const abertas = vagas.filter(vaga => vaga.status === "aberta").length;
+    const pausadas = vagas.filter(vaga => vaga.status === "pausada").length;
+    const encerradas = vagas.filter(vaga => vaga.status === "encerrada").length;
+
+    document.getElementById("totalVagas").textContent = total;
+    document.getElementById("abertas").textContent = abertas;
+    document.getElementById("pausadas").textContent = pausadas;
+    document.getElementById("encerradas").textContent = encerradas;
+    document.getElementById("legendOpen").textContent = abertas;
+    document.getElementById("legendPaused").textContent = pausadas;
+    document.getElementById("legendClosed").textContent = encerradas;
+
+    const percentual = total ? Math.round((abertas / total) * 100) : 0;
+    document.getElementById("openPercent").textContent = `${percentual}%`;
+    document.getElementById("progressCircle").style.background =
+        `conic-gradient(var(--primary) ${percentual * 3.6}deg, #edf0f6 0deg)`;
+}
+
+function criarTexto(tag, classe, texto) {
+    const elemento = document.createElement(tag);
+    if (classe) elemento.className = classe;
+    elemento.textContent = texto;
+    return elemento;
+}
+
+function adicionarDetalhe(container, rotulo, texto) {
+    if (!texto) return;
+    const item = document.createElement("div");
+    item.className = "detail-item";
+    item.append(criarTexto("strong", "", rotulo), criarTexto("p", "", texto));
+    container.appendChild(item);
+}
+
+function formatarPrazo(prazo) {
+    if (!prazo) return "";
+    const [ano, mes, dia] = prazo.split("-");
+    return `${dia}/${mes}/${ano}`;
+}
+
+function criarCartao(vaga) {
+    const card = document.createElement("article");
+    card.className = "vacancy-card";
+
+    const top = document.createElement("div");
+    top.className = "vacancy-top";
+    const titulo = criarTexto("h4", "vacancy-title", vaga.titulo);
+    const situacao = document.createElement("select");
+    situacao.className = `vacancy-status status-${vaga.status}`;
+    situacao.setAttribute("aria-label", `Situação da vaga ${vaga.titulo}`);
+    for (const [valor, nome] of Object.entries(nomesStatus)) {
+        const opcao = document.createElement("option");
+        opcao.value = valor;
+        opcao.textContent = nome;
+        opcao.selected = valor === vaga.status;
+        situacao.appendChild(opcao);
+    }
+    situacao.addEventListener("change", () => {
+        vaga.status = situacao.value;
+        salvarDados();
+        renderizarVagas();
+    });
+    top.append(titulo, situacao);
+
+    const empresa = criarTexto("p", "vacancy-company", vaga.empresa);
+    const etiquetas = document.createElement("div");
+    etiquetas.className = "vacancy-tags";
+    if (vaga.area) etiquetas.appendChild(criarTexto("span", "vacancy-tag", vaga.area));
+    etiquetas.appendChild(criarTexto("span", "vacancy-tag", nomesContrato[vaga.contrato]));
+    etiquetas.appendChild(criarTexto("span", "vacancy-tag", nomesModalidade[vaga.modalidade]));
+
+    const local = vaga.local || (vaga.modalidade === "remoto" ? "Trabalho remoto" : "Local não informado");
+    const localizacao = criarTexto("p", "vacancy-location", "");
+    const localIcone = document.createElement("i");
+    localIcone.className = "fa-solid fa-location-dot";
+    localizacao.append(localIcone, document.createTextNode(` ${local}`));
+
+    const salario = criarTexto("p", "vacancy-salary", vaga.salario || "Salário não informado");
+    const salarioIcone = document.createElement("i");
+    salarioIcone.className = "fa-solid fa-sack-dollar";
+    salario.prepend(salarioIcone, document.createTextNode(" "));
+
+    const preview = criarTexto("p", "vacancy-description", vaga.descricao);
+    const detalhes = document.createElement("details");
+    detalhes.className = "vacancy-details";
+    const resumo = criarTexto("summary", "", "Ver descrição completa e observações");
+    const conteudoDetalhes = document.createElement("div");
+    conteudoDetalhes.className = "vacancy-detail-list";
+    adicionarDetalhe(conteudoDetalhes, "Descrição da vaga", vaga.descricao);
+    adicionarDetalhe(conteudoDetalhes, "Principais responsabilidades", vaga.responsabilidades);
+    adicionarDetalhe(conteudoDetalhes, "Requisitos e qualificações", vaga.requisitos);
+    adicionarDetalhe(conteudoDetalhes, "Benefícios", vaga.beneficios);
+    adicionarDetalhe(conteudoDetalhes, "Observações internas", vaga.observacoes);
+    if (vaga.prazo) adicionarDetalhe(conteudoDetalhes, "Prazo para candidatura", formatarPrazo(vaga.prazo));
+    detalhes.append(resumo, conteudoDetalhes);
+
+    const actions = document.createElement("div");
+    actions.className = "vacancy-actions";
+    const btnEditar = document.createElement("button");
+    btnEditar.type = "button";
+    btnEditar.textContent = "Editar";
+    btnEditar.setAttribute("aria-label", `Editar vaga ${vaga.titulo}`);
+    btnEditar.addEventListener("click", () => editarVaga(vaga.id));
+
+    const btnExcluir = document.createElement("button");
+    btnExcluir.type = "button";
+    btnExcluir.className = "delete-btn";
+    btnExcluir.textContent = "Excluir";
+    btnExcluir.setAttribute("aria-label", `Excluir vaga ${vaga.titulo}`);
+    btnExcluir.addEventListener("click", () => excluirVaga(vaga.id));
+    actions.append(btnEditar, btnExcluir);
+
+    card.append(top, empresa, etiquetas, localizacao, salario, preview, detalhes, actions);
+    return card;
+}
+
+function renderizarVagas() {
+    const pesquisa = searchInput.value.trim().toLocaleLowerCase("pt-BR");
+    const statusSelecionado = filterStatus.value;
+    const modalidadeSelecionada = filterModality.value;
+    const filtradas = vagas.filter(vaga => {
+        const textoBusca = [
+            vaga.titulo, vaga.empresa, vaga.area, vaga.local, vaga.salario,
+            vaga.descricao, vaga.responsabilidades, vaga.requisitos, vaga.beneficios, vaga.observacoes
+        ].join(" ").toLocaleLowerCase("pt-BR");
+        return textoBusca.includes(pesquisa) &&
+            (statusSelecionado === "todas" || vaga.status === statusSelecionado) &&
+            (modalidadeSelecionada === "todas" || vaga.modalidade === modalidadeSelecionada);
+    });
+
+    grid.replaceChildren();
+    emptyState.hidden = filtradas.length > 0;
+    for (const vaga of filtradas) grid.appendChild(criarCartao(vaga));
+    atualizarPainel();
+}
+
+function preencherFormulario(vaga) {
+    for (const [id, campo] of Object.entries(camposFormulario)) {
+        document.getElementById(id).value = vaga[campo] || "";
+    }
+}
+
+function abrirModal() {
+    form.reset();
+    vagaEmEdicao = null;
+    modalTitle.textContent = "Cadastrar oportunidade";
+    submitVacancy.textContent = "Cadastrar vaga";
+    modal.classList.add("show");
+    document.getElementById("vacancyTitle").focus();
+}
+
+function fecharModal() {
+    modal.classList.remove("show");
+    vagaEmEdicao = null;
+}
+
+function editarVaga(id) {
+    const vaga = vagas.find(item => item.id === id);
+    if (!vaga) return;
+    vagaEmEdicao = id;
+    preencherFormulario(vaga);
+    modalTitle.textContent = "Editar oportunidade";
+    submitVacancy.textContent = "Salvar alterações";
+    modal.classList.add("show");
+    document.getElementById("vacancyTitle").focus();
+}
+
+document.getElementById("openModal").addEventListener("click", abrirModal);
+document.getElementById("openModal2").addEventListener("click", abrirModal);
+document.getElementById("closeModal").addEventListener("click", fecharModal);
+document.getElementById("cancelModal").addEventListener("click", fecharModal);
+
+modal.addEventListener("click", event => {
+    if (event.target === modal) fecharModal();
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && modal.classList.contains("show")) fecharModal();
+});
+
+form.addEventListener("submit", event => {
+    event.preventDefault();
+    const dados = {};
+    for (const [id, campo] of Object.entries(camposFormulario)) {
+        dados[campo] = document.getElementById(id).value.trim();
+    }
+
+    if (vagaEmEdicao !== null) {
+        const vaga = vagas.find(item => item.id === vagaEmEdicao);
+        if (!vaga) return;
+        Object.assign(vaga, dados);
+    } else {
+        const id = typeof crypto !== "undefined" && crypto.randomUUID
+            ? crypto.randomUUID()
+            : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+        vagas.push({ id, ...dados });
+    }
+
+    salvarDados();
+    renderizarVagas();
+    fecharModal();
+    form.reset();
+});
+
+function excluirVaga(id) {
+    const vaga = vagas.find(item => item.id === id);
+    if (!vaga || !confirm(`Deseja excluir a vaga "${vaga.titulo}"?`)) return;
+    vagas = vagas.filter(item => item.id !== id);
+    salvarDados();
+    renderizarVagas();
+}
+
+searchInput.addEventListener("input", renderizarVagas);
+filterStatus.addEventListener("change", renderizarVagas);
+filterModality.addEventListener("change", renderizarVagas);
+
+document.getElementById("exportData").addEventListener("click", () => {
+    const arquivo = new Blob([JSON.stringify(vagas, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(arquivo);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `controle-de-vagas-${new Date().toISOString().slice(0, 10)}.json`;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+document.getElementById("importDataButton").addEventListener("click", () => importData.click());
+importData.addEventListener("change", async () => {
+    const arquivo = importData.files[0];
+    if (!arquivo) return;
+    try {
+        const dados = normalizarVagas(JSON.parse(await arquivo.text()));
+        if (!dados) {
+            alert("O arquivo não contém uma lista válida de oportunidades. Confira cargo, empresa, situação e se os identificadores não estão repetidos.");
+            return;
+        }
+        if (!confirm(`Importar ${dados.length} vaga(s) e substituir os dados atuais? Esta ação não pode ser desfeita.`)) return;
+        vagas = dados;
+        salvarDados();
+        renderizarVagas();
+    } catch (error) {
+        console.error("Não foi possível importar o backup.", error);
+        alert("Não foi possível ler esse arquivo. Selecione um backup JSON válido.");
+    } finally {
+        importData.value = "";
+    }
+});
+
+window.addEventListener("storage", event => {
+    if (event.key !== chaveArmazenamento || event.newValue === null) return;
+    try {
+        const dados = normalizarVagas(JSON.parse(event.newValue));
+        if (!dados) throw new Error("Os dados recebidos não são válidos.");
+        vagas = dados;
+        renderizarVagas();
+        storageMessage.textContent = "Dados atualizados em outra aba.";
+    } catch (error) {
+        console.error("Não foi possível sincronizar os dados de outra aba.", error);
+        storageMessage.textContent = "Falha ao sincronizar dados de outra aba.";
+    }
+});
+
+renderizarVagas();
