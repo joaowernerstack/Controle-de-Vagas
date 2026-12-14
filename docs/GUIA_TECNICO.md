@@ -38,12 +38,13 @@ O navegador executa a interface e a lógica. Os dados das vagas não passam por 
 
 ### Fluxo de inicialização
 
-1. `frontend/index.html` monta a página e carrega `css/style.css` e `js/script.js`.
+1. `index.html` monta a página e carrega `css/style.css` e `js/script.js`.
 2. O script lê a chave `controleVagasEmprego_v1`.
 3. Se a chave não existir (`null`), mostra os quatro registros de demonstração em memória.
 4. Se a chave existir, valida e normaliza a lista JSON. Uma lista vazia (`[]`) permanece vazia.
 5. Os cartões e indicadores são renderizados a partir do estado atual.
 6. Cadastro, edição, mudança de situação, exclusão e importação atualizam o estado e tentam gravá-lo no `localStorage`.
+7. A preferência de tema é lida e salva separadamente na chave `controleVagasTema`; sem preferência gravada, usa o tema do sistema.
 
 As vagas de demonstração não são gravadas automaticamente. A primeira alteração salva a lista completa, incluindo os exemplos que ainda não tiverem sido editados ou removidos.
 
@@ -68,11 +69,11 @@ O formulário usa validação nativa do navegador para os campos obrigatórios e
 
 | Arquivo | Responsabilidade |
 |---|---|
-| `frontend/index.html` | Estrutura da página, navegação, indicadores, filtros, modal e campos do formulário. |
-| `frontend/css/style.css` | Identidade visual, cartões, formulário, estados e regras responsivas. |
-| `frontend/js/script.js` | Modelo em memória, validação, renderização, CRUD, filtros, armazenamento e backups. |
+| `index.html` | Estrutura da página, navegação, indicadores, filtros, modal e campos do formulário. |
+| `css/style.css` | Identidade visual, cartões, formulário, estados e regras responsivas. |
+| `js/script.js` | Modelo em memória, validação, renderização, CRUD, filtros, armazenamento e backups. |
 | `README.md` | Visão geral e início rápido do projeto. |
-| `docs/README.md` | Índice da documentação e orientação de leitura. |
+| `docs/Central de documentação.MD` | Índice da documentação e orientação de leitura. |
 | `docs/GUIA_DO_USUARIO.md` | Procedimentos e orientação para usuários. |
 | `docs/REGRAS_DE_NEGOCIO.md` | Regras vigentes identificadas e comportamento observável. |
 | `docs/HISTORIAS_DE_USUARIO.md` | Histórias, critérios de aceite e rastreabilidade. |
@@ -166,14 +167,14 @@ A lista normalizada substitui o estado inteiro após confirmação do usuário. 
 
 ### Abrir diretamente
 
-Abra `frontend/index.html` em um navegador moderno. Isso é suficiente para experimentar a interface.
+Abra `index.html`, na raiz do repositório, em um navegador moderno. Isso é suficiente para experimentar a interface.
 
 ### Usar um servidor estático local (opcional)
 
 No PowerShell, na raiz do repositório, se Python estiver instalado:
 
 ```powershell
-python -m http.server 8000 --directory frontend
+python -m http.server 8000
 ```
 
 Depois abra `http://localhost:8000`. O servidor só entrega arquivos estáticos; não implementa API nem armazena dados. Um servidor estático equivalente ou a extensão Live Server do VS Code também pode ser usado.

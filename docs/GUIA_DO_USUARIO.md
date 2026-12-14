@@ -18,9 +18,11 @@ Este guia explica como registrar e acompanhar oportunidades no Controle de Vagas
 
 ## 1. Abrir a aplicação
 
-Abra `frontend/index.html` em um navegador atualizado. Não é necessário criar conta ou instalar dependências.
+Abra `index.html`, que fica na raiz do projeto, em um navegador atualizado. Também é possível dar dois cliques nele no Explorador de Arquivos. Não é necessário criar conta ou instalar dependências.
 
 Na primeira abertura, aparecem quatro vagas de demonstração para ilustrar o painel. Edite ou exclua esses exemplos antes de usar os seus próprios registros. Depois de salvar a primeira alteração, os dados passam a ser mantidos no navegador.
+
+Use o botão **Tema escuro** no cabeçalho para alternar a aparência. A escolha fica salva neste navegador; na primeira visita, o sistema acompanha a preferência de aparência do dispositivo.
 
 ## 2. Cadastrar uma vaga
 

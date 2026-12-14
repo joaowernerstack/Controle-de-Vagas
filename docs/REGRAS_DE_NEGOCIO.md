@@ -80,6 +80,6 @@ O sistema mantém registros de oportunidades de emprego no navegador. Cada regis
 
 ## Rastreabilidade
 
-As regras são implementadas principalmente em `frontend/index.html` (campos e validação nativa), `frontend/js/script.js` (normalização, estado, pesquisa, métricas e armazenamento) e `frontend/css/style.css` (apresentação).
+As regras são implementadas principalmente em `index.html` (campos e validação nativa), `js/script.js` (normalização, estado, pesquisa, métricas e armazenamento) e `css/style.css` (apresentação).
 
 Para cenários de uso e critérios de aceite associados às regras, consulte [Histórias de usuário](HISTORIAS_DE_USUARIO.md). Para o procedimento operacional, consulte o [Guia do usuário](GUIA_DO_USUARIO.md).

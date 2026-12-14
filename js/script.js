@@ -9,8 +9,12 @@ const modalTitle = document.getElementById("modalTitle");
 const submitVacancy = document.getElementById("submitVacancy");
 const storageMessage = document.getElementById("storageMessage");
 const importData = document.getElementById("importData");
+const themeToggle = document.getElementById("themeToggle");
+const themeIcon = document.getElementById("themeIcon");
+const themeLabel = document.getElementById("themeLabel");
 
 const chaveArmazenamento = "controleVagasEmprego_v1";
+const chaveTema = "controleVagasTema";
 const statusValidos = ["aberta", "pausada", "encerrada"];
 const modalidadesValidas = ["presencial", "hibrido", "remoto"];
 const contratosValidos = ["clt", "pj", "estagio", "aprendiz", "temporario", "freelancer", "outro"];
@@ -342,6 +346,38 @@ function renderizarVagas() {
     atualizarPainel();
 }
 
+function carregarTema() {
+    try {
+        const temaSalvo = localStorage.getItem(chaveTema);
+        if (temaSalvo === "claro" || temaSalvo === "escuro") return temaSalvo;
+    } catch (error) {
+        console.error("Não foi possível carregar a preferência de tema.", error);
+    }
+
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+}
+
+function aplicarTema(tema) {
+    const temaEscuro = tema === "escuro";
+    document.documentElement.dataset.theme = temaEscuro ? "escuro" : "claro";
+    themeToggle.setAttribute("aria-pressed", String(temaEscuro));
+    themeToggle.setAttribute("aria-label", `Ativar tema ${temaEscuro ? "claro" : "escuro"}`);
+    themeToggle.title = `Ativar tema ${temaEscuro ? "claro" : "escuro"}`;
+    themeIcon.className = `fa-solid ${temaEscuro ? "fa-sun" : "fa-moon"}`;
+    themeLabel.textContent = `Tema ${temaEscuro ? "claro" : "escuro"}`;
+}
+
+themeToggle.addEventListener("click", () => {
+    const tema = document.documentElement.dataset.theme === "escuro" ? "claro" : "escuro";
+    aplicarTema(tema);
+    try {
+        localStorage.setItem(chaveTema, tema);
+    } catch (error) {
+        console.error("Não foi possível salvar a preferência de tema.", error);
+        storageMessage.textContent = "Tema alterado, mas a preferência não pôde ser salva.";
+    }
+});
+
 function preencherFormulario(vaga) {
     for (const [id, campo] of Object.entries(camposFormulario)) {
         document.getElementById(id).value = vaga[campo] || "";
@@ -467,4 +503,5 @@ window.addEventListener("storage", event => {
     }
 });
 
+aplicarTema(carregarTema());
 renderizarVagas();

@@ -24,7 +24,7 @@ A aplicação não publica anúncios nem processa candidaturas. Ela não requer 
 ### Opção 1: abrir o arquivo
 
 1. Baixe ou clone o repositório.
-2. Abra `frontend/index.html` em um navegador atualizado.
+2. Abra `index.html`, que fica na raiz do projeto, em um navegador atualizado. Também é possível dar dois cliques nesse arquivo no Explorador de Arquivos.
 3. Clique em **Nova vaga**.
 4. Preencha cargo, empresa e descrição — os campos obrigatórios — e salve.
 5. Exporte um backup para guardar uma cópia dos registros.
@@ -36,7 +36,7 @@ Na primeira abertura são exibidas quatro oportunidades de demonstração. Edite
 Se Python estiver instalado, execute no PowerShell, na raiz do repositório:
 
 ```powershell
-python -m http.server 8000 --directory frontend
+python -m http.server 8000
 ```
 
 Abra `http://localhost:8000`. Esse servidor serve apenas os arquivos estáticos; não cria API nem armazena os registros.
@@ -44,6 +44,7 @@ Abra `http://localhost:8000`. Esse servidor serve apenas os arquivos estáticos;
 ## Recursos
 
 - Cadastro e edição de oportunidades e informações detalhadas.
+- Alternância entre tema claro e escuro, com preferência salva no navegador.
 - Situação aberta, em pausa ou encerrada, atualizável no cartão da vaga.
 - Indicadores por situação e percentual de oportunidades abertas.
 - Pesquisa textual e filtros por situação e modalidade de trabalho.
@@ -52,7 +53,7 @@ Abra `http://localhost:8000`. Esse servidor serve apenas os arquivos estáticos;
 
 ## Documentação detalhada
 
-Comece pela [Central de documentação](docs/README.md) para escolher o guia conforme seu objetivo.
+Comece pela [Central de documentação](docs/Central%20de%20documenta%C3%A7%C3%A3o.MD) para escolher o guia conforme seu objetivo.
 
 | Documento | Público | Conteúdo |
 |---|---|---|
@@ -69,19 +70,18 @@ O projeto usa HTML, CSS e JavaScript nativos. `localStorage` guarda os dados; Go
 ```text
 .
 ├── README.md
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   └── script.js
 ├── docs/
-│   ├── README.md
+│   ├── Central de documentação.MD
 │   ├── GUIA_DO_USUARIO.md
 │   ├── REGRAS_DE_NEGOCIO.md
 │   ├── HISTORIAS_DE_USUARIO.md
 │   ├── GUIA_TECNICO.md
 │   └── HISTORICO_E_DECISOES.md
-└── frontend/
-    ├── index.html
-    ├── css/
-    │   └── style.css
-    └── js/
-        └── script.js
 ```
 
 ## Escopo

@@ -1,4 +1,5 @@
 :root {
+    color-scheme: light;
     --primary: #3158d5;
     --primary-dark: #2345b8;
     --background: #f3f6fb;
@@ -6,6 +7,7 @@
     --text: #17243b;
     --muted: #748198;
     --border: #e6ebf3;
+    --progress-track: #edf0f6;
     --green: #15966a;
     --red: #d94d5b;
     --orange: #d98a22;
@@ -193,6 +195,26 @@ select {
     display: flex;
     align-items: center;
     gap: 18px;
+}
+
+.theme-toggle {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 11px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.theme-toggle:hover {
+    border-color: #b7ccff;
+    color: var(--primary);
 }
 
 .status-online {
@@ -490,7 +512,7 @@ select {
     flex-shrink: 0;
     place-items: center;
     border-radius: 50%;
-    background: conic-gradient(var(--primary) 0deg, #edf0f6 0deg);
+    background: conic-gradient(var(--primary) 0deg, var(--progress-track) 0deg);
     box-shadow: 0 10px 24px rgba(49, 88, 213, .1);
 }
 
@@ -1101,6 +1123,163 @@ footer i {
 :is(a, button, input, select, textarea, summary):focus-visible {
     outline: 3px solid rgba(49, 88, 213, .42);
     outline-offset: 3px;
+}
+
+html[data-theme="escuro"] {
+    color-scheme: dark;
+    --background: #101725;
+    --surface: #192437;
+    --text: #e8eef8;
+    --muted: #9aa9bf;
+    --border: #2b3a51;
+    --progress-track: #2b3a51;
+    --shadow: 0 12px 32px rgba(0, 0, 0, .2);
+}
+
+html[data-theme="escuro"] body {
+    background:
+        radial-gradient(ellipse at 82% 0, rgba(49, 88, 213, .12), transparent 34rem),
+        var(--background);
+}
+
+html[data-theme="escuro"] .sidebar {
+    box-shadow: 8px 0 28px rgba(0, 0, 0, .16);
+}
+
+html[data-theme="escuro"] .menu-label,
+html[data-theme="escuro"] .version {
+    color: #8291a8;
+}
+
+html[data-theme="escuro"] .menu-item {
+    color: #a7b3c7;
+}
+
+html[data-theme="escuro"] .menu-item:hover,
+html[data-theme="escuro"] .menu-item.active {
+    background: #24334e;
+    color: #a9bdff;
+}
+
+html[data-theme="escuro"] .help-card,
+html[data-theme="escuro"] .profile-avatar,
+html[data-theme="escuro"] .stat-icon.blue,
+html[data-theme="escuro"] .info-icon {
+    background: #24334e;
+}
+
+html[data-theme="escuro"] .status-online {
+    background: #18382f;
+    color: #73d5ad;
+}
+
+html[data-theme="escuro"] .btn-secondary {
+    background: var(--surface);
+    color: #c0cadd;
+}
+
+html[data-theme="escuro"] .btn-secondary:hover {
+    background: #24334e;
+}
+
+html[data-theme="escuro"] .stat-card,
+html[data-theme="escuro"] .panel {
+    border-color: var(--border);
+}
+
+html[data-theme="escuro"] .stat-icon.green,
+html[data-theme="escuro"] .status-aberta {
+    background: #18382f;
+}
+
+html[data-theme="escuro"] .stat-icon.red,
+html[data-theme="escuro"] .status-encerrada {
+    background: #40272f;
+}
+
+html[data-theme="escuro"] .stat-icon.orange,
+html[data-theme="escuro"] .status-pausada {
+    background: #403522;
+}
+
+html[data-theme="escuro"] .progress-circle::before {
+    background: var(--surface);
+}
+
+html[data-theme="escuro"] .search-box,
+html[data-theme="escuro"] .filters select,
+html[data-theme="escuro"] .form-field input,
+html[data-theme="escuro"] .form-field select,
+html[data-theme="escuro"] .form-field textarea {
+    border-color: var(--border);
+    background: #131d2d;
+    color: var(--text);
+}
+
+html[data-theme="escuro"] .vacancy-card {
+    border-color: var(--border);
+    background: linear-gradient(180deg, #192437 0%, #161f30 100%);
+}
+
+html[data-theme="escuro"] .vacancy-company,
+html[data-theme="escuro"] .detail-item strong {
+    color: #d3dced;
+}
+
+html[data-theme="escuro"] .vacancy-tag {
+    background: #263248;
+    color: #b4c0d3;
+}
+
+html[data-theme="escuro"] .vacancy-salary {
+    background: #18382f;
+    color: #73d5ad;
+}
+
+html[data-theme="escuro"] .vacancy-description {
+    color: #aab6c9;
+}
+
+html[data-theme="escuro"] .vacancy-detail-list {
+    background: #131d2d;
+}
+
+html[data-theme="escuro"] .vacancy-actions button {
+    border-color: #344a70;
+    background: #24334e;
+    color: #b5c5ff;
+}
+
+html[data-theme="escuro"] .vacancy-actions .delete-btn {
+    border-color: var(--border);
+    background: var(--surface);
+    color: #b4c0d3;
+}
+
+html[data-theme="escuro"] .vacancy-actions .delete-btn:hover {
+    border-color: #70404b;
+    background: #40272f;
+}
+
+html[data-theme="escuro"] .empty-state {
+    border-color: var(--border);
+    background: #141e2e;
+}
+
+html[data-theme="escuro"] .modal,
+html[data-theme="escuro"] .modal-header,
+html[data-theme="escuro"] .modal-actions {
+    background: var(--surface);
+}
+
+html[data-theme="escuro"] .close-modal,
+html[data-theme="escuro"] .btn-cancel {
+    background: #263248;
+    color: #c0cadd;
+}
+
+html[data-theme="escuro"] .form-field label {
+    color: #d3dced;
 }
 
 /* Responsividade */
