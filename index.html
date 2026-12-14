@@ -3,184 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f5f7fb">
-    <meta name="description" content="Gerencie vagas de emprego, salários, requisitos e processos seletivos em um só lugar.">
-    <title>Controle de Vagas | Gestão de oportunidades</title>
-
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="theme-color" content="#0b1020">
+    <meta name="description" content="Organize oportunidades de emprego, acompanhe situações e faça backup dos seus dados em um painel local.">
+    <title>Controle de Vagas | Painel local</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-    <aside class="sidebar">
-        <div class="logo">
-            <div class="logo-icon" aria-label="Controle de Vagas"><i class="fa-solid fa-briefcase"></i></div>
-            <span>Controle<span class="logo-blue">Vagas</span></span>
-        </div>
+    <aside class="sidebar" aria-label="Navegação do painel">
+        <a class="brand" href="#inicio" aria-label="Controle de Vagas, início">
+            <span class="brand-mark"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+            <span class="brand-copy">CONTROLE<span>VAGAS</span><small>WORKSPACE LOCAL</small></span>
+        </a>
 
-        <div class="menu-label">MENU PRINCIPAL</div>
-        <nav>
+        <div class="menu-label">ESPAÇO DE TRABALHO</div>
+        <nav class="side-nav">
             <a href="#inicio" class="menu-item active" aria-label="Visão geral" title="Visão geral">
-                <i class="fa-solid fa-house"></i><span>Visão geral</span>
+                <i class="fa-solid fa-border-all" aria-hidden="true"></i><span>Visão geral</span>
             </a>
             <a href="#vagas" class="menu-item" aria-label="Vagas de emprego" title="Vagas de emprego">
-                <i class="fa-solid fa-briefcase"></i><span>Vagas de emprego</span>
+                <i class="fa-solid fa-briefcase" aria-hidden="true"></i><span>Oportunidades</span>
             </a>
             <a href="#indicadores" class="menu-item" aria-label="Indicadores" title="Indicadores">
-                <i class="fa-solid fa-chart-pie"></i><span>Indicadores</span>
+                <i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span>Indicadores</span>
             </a>
         </nav>
 
         <div class="sidebar-bottom">
-            <div class="help-card">
-                <i class="fa-solid fa-circle-question"></i>
-                <h4>Organize seu recrutamento</h4>
-                <p>Guarde salário, requisitos, benefícios e observações de cada oportunidade.</p>
+            <div class="local-card">
+                <span class="local-card-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                <div><strong>Seus dados, no seu dispositivo</strong><p>Sem conta e sem sincronização em nuvem. Exporte backups regularmente.</p></div>
             </div>
-            <div class="version">Controle de Vagas • v2.0</div>
+            <div class="sidebar-version"><span class="version-dot"></span> CONTROLE DE VAGAS <span>·</span> v2.0</div>
         </div>
     </aside>
 
     <main class="main-content" id="inicio">
         <header class="topbar">
-            <div>
-                <h2>Painel de oportunidades</h2>
-                <p>Gerencie vagas de emprego e acompanhe os processos seletivos.</p>
+            <div class="page-heading">
+                <span class="eyebrow">WORKSPACE <span>/</span> RECRUTAMENTO</span>
+                <h1>Painel de oportunidades</h1>
+                <p>Organize cada vaga e acompanhe o que vem a seguir.</p>
             </div>
             <div class="topbar-right">
+                <span class="storage-indicator"><i aria-hidden="true"></i> Salvo neste navegador</span>
                 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ativar tema escuro" aria-pressed="false" title="Ativar tema escuro">
                     <i class="fa-solid fa-moon" id="themeIcon" aria-hidden="true"></i>
                     <span id="themeLabel">Tema escuro</span>
                 </button>
-                <span class="status-online"><span></span> Dados salvos neste navegador</span>
                 <div class="profile">
-                    <div class="profile-avatar"><i class="fa-solid fa-user-tie"></i></div>
-                    <div><strong>Recrutamento</strong><small>Gestão de talentos</small></div>
+                    <span class="profile-avatar"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
+                    <span class="profile-copy"><strong>Modo local</strong><small>Sem login necessário</small></span>
                 </div>
             </div>
         </header>
 
-        <section class="welcome">
-            <div>
-                <span class="welcome-tag">GESTÃO DE OPORTUNIDADES</span>
-                <h1>Encontre seu próximo <span>talento.</span></h1>
-                <p>Organize descrições, salários, requisitos e etapas das suas vagas de emprego.</p>
+        <section class="welcome" aria-labelledby="welcomeTitle">
+            <div class="welcome-copy">
+                <span class="welcome-tag"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> GESTÃO SIMPLES, VISÃO CLARA</span>
+                <h2 id="welcomeTitle">Uma boa oportunidade<br>começa com <span>organização.</span></h2>
+                <p>Centralize detalhes, acompanhe situações e mantenha seu processo seletivo em ordem.</p>
             </div>
-            <button class="btn-primary" id="openModal" type="button">
-                <i class="fa-solid fa-plus"></i> Nova vaga
-            </button>
-        </section>
-
-        <section class="stats-grid" aria-label="Indicadores das vagas">
-            <div class="stat-card">
-                <div class="stat-top"><span>Total de oportunidades</span><div class="stat-icon blue"><i class="fa-solid fa-briefcase"></i></div></div>
-                <h2 id="totalVagas">0</h2><small>Oportunidades registradas</small>
-            </div>
-            <div class="stat-card">
-                <div class="stat-top"><span>Abertas</span><div class="stat-icon green"><i class="fa-solid fa-bullhorn"></i></div></div>
-                <h2 id="abertas">0</h2><small>Recebendo candidaturas</small>
-            </div>
-            <div class="stat-card">
-                <div class="stat-top"><span>Em pausa</span><div class="stat-icon orange"><i class="fa-solid fa-pause"></i></div></div>
-                <h2 id="pausadas">0</h2><small>Suspensas temporariamente</small>
-            </div>
-            <div class="stat-card">
-                <div class="stat-top"><span>Encerradas</span><div class="stat-icon red"><i class="fa-solid fa-circle-check"></i></div></div>
-                <h2 id="encerradas">0</h2><small>Processo concluído ou cancelado</small>
+            <div class="welcome-action">
+                <div class="welcome-orbit orbit-one"></div>
+                <div class="welcome-orbit orbit-two"></div>
+                <div class="welcome-action-content">
+                    <span>PRÓXIMO PASSO</span>
+                    <button class="btn-primary" id="openModal" type="button"><i class="fa-solid fa-plus" aria-hidden="true"></i> Criar oportunidade</button>
+                </div>
             </div>
         </section>
 
-        <section class="content-grid">
-            <div class="panel occupancy-panel" id="indicadores">
+        <section class="stats-grid" aria-label="Resumo das oportunidades">
+            <article class="stat-card stat-total">
+                <div class="stat-top"><span>Total de oportunidades</span><span class="stat-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span></div>
+                <div class="stat-value"><h2 id="totalVagas">0</h2><span class="stat-hint">no seu painel</span></div>
+                <small>Registros armazenados localmente</small>
+            </article>
+            <article class="stat-card stat-open">
+                <div class="stat-top"><span>Abertas</span><span class="stat-icon"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i></span></div>
+                <div class="stat-value"><h2 id="abertas">0</h2><span class="stat-hint">em andamento</span></div>
+                <small>Oportunidades ativas</small>
+            </article>
+            <article class="stat-card stat-paused">
+                <div class="stat-top"><span>Em pausa</span><span class="stat-icon"><i class="fa-solid fa-pause" aria-hidden="true"></i></span></div>
+                <div class="stat-value"><h2 id="pausadas">0</h2><span class="stat-hint">temporariamente</span></div>
+                <small>Aguardando retomada</small>
+            </article>
+            <article class="stat-card stat-closed">
+                <div class="stat-top"><span>Encerradas</span><span class="stat-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></span></div>
+                <div class="stat-value"><h2 id="encerradas">0</h2><span class="stat-hint">finalizadas</span></div>
+                <small>No histórico do painel</small>
+            </article>
+        </section>
+
+        <section class="content-grid" aria-label="Análise e orientações">
+            <article class="panel occupancy-panel" id="indicadores">
                 <div class="panel-header">
-                    <div><h3>Situação das oportunidades</h3><p>Visão geral dos processos seletivos</p></div>
-                    <i class="fa-solid fa-chart-column panel-icon"></i>
+                    <div><span class="panel-kicker">VISÃO GERAL</span><h2>Situação das oportunidades</h2><p>Distribuição atual por etapa</p></div>
+                    <span class="panel-icon"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span>
                 </div>
                 <div class="occupancy-content">
-                    <div class="progress-circle" id="progressCircle">
-                        <div><strong id="openPercent">0%</strong><small>Em seleção</small></div>
+                    <div class="progress-circle" id="progressCircle" role="img" aria-label="Percentual de oportunidades abertas">
+                        <div><strong id="openPercent">0%</strong><small>abertas</small></div>
                     </div>
-                    <div class="legend">
-                        <div><span class="dot green-dot"></span> Abertas <strong id="legendOpen">0</strong></div>
-                        <div><span class="dot orange-dot"></span> Em pausa <strong id="legendPaused">0</strong></div>
-                        <div><span class="dot red-dot"></span> Encerradas <strong id="legendClosed">0</strong></div>
+                    <div class="legend" aria-label="Quantidade por situação">
+                        <div><span class="dot green-dot"></span><span>Abertas</span><strong id="legendOpen">0</strong></div>
+                        <div><span class="dot orange-dot"></span><span>Em pausa</span><strong id="legendPaused">0</strong></div>
+                        <div><span class="dot red-dot"></span><span>Encerradas</span><strong id="legendClosed">0</strong></div>
                     </div>
                 </div>
-            </div>
+                <div class="chart-footnote"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Indicadores calculados a partir de todas as vagas.</div>
+            </article>
 
-            <div class="panel activity-panel">
+            <article class="panel guidance-panel">
                 <div class="panel-header">
-                    <div><h3>Detalhes para uma boa vaga</h3><p>Informações importantes sempre à mão</p></div>
-                    <i class="fa-solid fa-list-check panel-icon"></i>
+                    <div><span class="panel-kicker">BOAS PRÁTICAS</span><h2>Uma vaga bem descrita</h2><p>Mais contexto, mais clareza para sua equipe.</p></div>
+                    <span class="panel-icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
                 </div>
-                <div class="info-row">
-                    <div class="info-icon"><i class="fa-solid fa-file-lines"></i></div>
-                    <div><strong>Descrição e responsabilidades</strong><small>Explique a oportunidade e as atividades do cargo.</small></div>
+                <div class="guidance-list">
+                    <div class="guidance-item"><span><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span><div><strong>Descreva o objetivo</strong><small>Explique a função e as principais responsabilidades.</small></div><i class="fa-solid fa-arrow-up-right-from-square guidance-arrow" aria-hidden="true"></i></div>
+                    <div class="guidance-item"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i></span><div><strong>Registre requisitos</strong><small>Inclua qualificações e benefícios oferecidos.</small></div><i class="fa-solid fa-arrow-up-right-from-square guidance-arrow" aria-hidden="true"></i></div>
+                    <div class="guidance-item"><span><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i></span><div><strong>Atualize a situação</strong><small>Mantenha oportunidades e histórico em dia.</small></div><i class="fa-solid fa-arrow-up-right-from-square guidance-arrow" aria-hidden="true"></i></div>
                 </div>
-                <div class="info-row">
-                    <div class="info-icon"><i class="fa-solid fa-sack-dollar"></i></div>
-                    <div><strong>Salário e benefícios</strong><small>Informe a faixa salarial, benefícios e modalidade.</small></div>
-                </div>
-                <div class="info-row">
-                    <div class="info-icon"><i class="fa-solid fa-clipboard-check"></i></div>
-                    <div><strong>Requisitos e observações</strong><small>Anote o perfil esperado e detalhes internos do processo.</small></div>
-                </div>
-            </div>
+            </article>
         </section>
 
-        <section class="panel vacancies-panel" id="vagas">
+        <section class="panel vacancies-panel" id="vagas" aria-labelledby="vacanciesTitle">
             <div class="panel-header vacancies-header">
-                <div><h3>Vagas de emprego</h3><p>Cadastre oportunidades detalhadas e acompanhe cada processo seletivo.</p></div>
-                <button class="btn-primary small-btn" id="openModal2" type="button"><i class="fa-solid fa-plus"></i> Adicionar vaga</button>
+                <div><span class="panel-kicker">SEU PIPELINE</span><h2 id="vacanciesTitle">Oportunidades</h2><p>Pesquise, filtre e atualize os registros do seu painel.</p></div>
+                <button class="btn-primary small-btn" id="openModal2" type="button"><i class="fa-solid fa-plus" aria-hidden="true"></i> Nova oportunidade</button>
             </div>
 
             <div class="filters">
-                <div class="search-box">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="search" id="searchInput" placeholder="Cargo, empresa, local ou palavra-chave..." aria-label="Pesquisar vagas por cargo, empresa, local ou detalhes">
-                </div>
-                <select id="filterStatus" aria-label="Filtrar por situação">
-                    <option value="todas">Todas as situações</option>
-                    <option value="aberta">Abertas</option>
-                    <option value="pausada">Em pausa</option>
-                    <option value="encerrada">Encerradas</option>
-                </select>
-                <select id="filterModality" aria-label="Filtrar por modalidade">
-                    <option value="todas">Todas as modalidades</option>
-                    <option value="presencial">Presencial</option>
-                    <option value="hibrido">Híbrido</option>
-                    <option value="remoto">Remoto</option>
-                </select>
+                <label class="search-box">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input type="search" id="searchInput" placeholder="Buscar por cargo, empresa ou palavra-chave..." aria-label="Pesquisar vagas por cargo, empresa, local ou detalhes">
+                    <span class="search-shortcut" aria-hidden="true">⌕</span>
+                </label>
+                <label class="select-wrap"><span class="sr-only">Filtrar por situação</span><i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                    <select id="filterStatus" aria-label="Filtrar por situação">
+                        <option value="todas">Todas as situações</option><option value="aberta">Abertas</option><option value="pausada">Em pausa</option><option value="encerrada">Encerradas</option>
+                    </select>
+                </label>
+                <label class="select-wrap"><span class="sr-only">Filtrar por modalidade</span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    <select id="filterModality" aria-label="Filtrar por modalidade">
+                        <option value="todas">Todas as modalidades</option><option value="presencial">Presencial</option><option value="hibrido">Híbrido</option><option value="remoto">Remoto</option>
+                    </select>
+                </label>
             </div>
 
-            <div class="data-actions">
-                <button type="button" class="btn-secondary" id="exportData"><i class="fa-solid fa-download"></i> Exportar backup</button>
-                <button type="button" class="btn-secondary" id="importDataButton"><i class="fa-solid fa-upload"></i> Importar backup</button>
-                <input type="file" id="importData" accept="application/json,.json" hidden>
+            <div class="data-toolbar">
+                <div class="data-actions">
+                    <button type="button" class="btn-secondary" id="exportData"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i> Exportar backup</button>
+                    <button type="button" class="btn-secondary" id="importDataButton"><i class="fa-solid fa-arrow-down-to-bracket" aria-hidden="true"></i> Importar backup</button>
+                    <input type="file" id="importData" accept="application/json,.json" hidden>
+                </div>
                 <span id="storageMessage" role="status" aria-live="polite"></span>
             </div>
 
-            <div class="vacancies-grid" id="vacanciesGrid"></div>
+            <div class="vacancies-grid" id="vacanciesGrid" aria-live="polite"></div>
             <div class="empty-state" id="emptyState" hidden>
-                <i class="fa-solid fa-briefcase"></i>
+                <span class="empty-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
                 <h3>Nenhuma oportunidade encontrada</h3>
                 <p>Cadastre uma vaga ou ajuste os filtros da pesquisa.</p>
+                <button class="btn-secondary" type="button" id="clearFilters">Limpar filtros</button>
             </div>
         </section>
 
-        <footer>
-            <p>© 2026 <strong>Controle de Vagas</strong>. Todos os direitos reservados.</p>
-            <span>Oportunidades organizadas com <i class="fa-solid fa-heart"></i>.</span>
+        <footer class="app-footer">
+            <p>© 2026 <strong>Controle de Vagas</strong></p>
+            <span><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Armazenamento local · sem login</span>
         </footer>
     </main>
 
     <div class="modal-overlay" id="modal">
         <div class="modal vacancy-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <div class="modal-header">
-                <div><h3 id="modalTitle">Cadastrar oportunidade</h3><p>Quanto mais detalhes, melhor para encontrar a pessoa certa.</p></div>
+                <div><span class="modal-kicker">DETALHES DA OPORTUNIDADE</span><h2 id="modalTitle">Cadastrar oportunidade</h2><p>Preencha os campos para manter as informações organizadas.</p></div>
                 <button type="button" class="close-modal" id="closeModal" aria-label="Fechar janela">&times;</button>
             </div>
 
@@ -204,23 +207,11 @@
                     </div>
                     <div class="form-field">
                         <label for="vacancyContract">Tipo de contratação</label>
-                        <select id="vacancyContract">
-                            <option value="clt">CLT</option>
-                            <option value="pj">Pessoa jurídica (PJ)</option>
-                            <option value="estagio">Estágio</option>
-                            <option value="aprendiz">Jovem aprendiz</option>
-                            <option value="temporario">Temporário</option>
-                            <option value="freelancer">Freelancer</option>
-                            <option value="outro">Outro / não informado</option>
-                        </select>
+                        <select id="vacancyContract"><option value="clt">CLT</option><option value="pj">Pessoa jurídica (PJ)</option><option value="estagio">Estágio</option><option value="aprendiz">Jovem aprendiz</option><option value="temporario">Temporário</option><option value="freelancer">Freelancer</option><option value="outro">Outro / não informado</option></select>
                     </div>
                     <div class="form-field">
                         <label for="vacancyModality">Modalidade de trabalho</label>
-                        <select id="vacancyModality">
-                            <option value="presencial">Presencial</option>
-                            <option value="hibrido">Híbrido</option>
-                            <option value="remoto">Remoto</option>
-                        </select>
+                        <select id="vacancyModality"><option value="presencial">Presencial</option><option value="hibrido">Híbrido</option><option value="remoto">Remoto</option></select>
                     </div>
                     <div class="form-field">
                         <label for="vacancySalary">Salário / faixa salarial</label>
@@ -232,11 +223,7 @@
                     </div>
                     <div class="form-field">
                         <label for="vacancyStatus">Situação da vaga</label>
-                        <select id="vacancyStatus">
-                            <option value="aberta">Aberta — recebendo candidaturas</option>
-                            <option value="pausada">Em pausa — suspensa temporariamente</option>
-                            <option value="encerrada">Encerrada — processo concluído/cancelado</option>
-                        </select>
+                        <select id="vacancyStatus"><option value="aberta">Aberta — recebendo candidaturas</option><option value="pausada">Em pausa — suspensa temporariamente</option><option value="encerrada">Encerrada — processo concluído/cancelado</option></select>
                     </div>
                     <div class="form-field full-width">
                         <label for="vacancyDescription">Descrição da vaga <span>*</span></label>
@@ -256,12 +243,12 @@
                     </div>
                     <div class="form-field full-width">
                         <label for="vacancyNotes">Observações internas</label>
-                        <textarea id="vacancyNotes" rows="3" maxlength="2000" placeholder="Anotações para a equipe de recrutamento; não aparecem no anúncio público."></textarea>
+                        <textarea id="vacancyNotes" rows="3" maxlength="2000" placeholder="Anotações internas para consulta da equipe."></textarea>
                     </div>
                 </div>
                 <div class="modal-actions">
                     <button type="button" class="btn-cancel" id="cancelModal">Cancelar</button>
-                    <button type="submit" class="btn-primary" id="submitVacancy">Cadastrar vaga</button>
+                    <button type="submit" class="btn-primary" id="submitVacancy">Cadastrar vaga <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
                 </div>
             </form>
         </div>

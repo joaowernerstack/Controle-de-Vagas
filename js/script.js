@@ -226,7 +226,7 @@ function atualizarPainel() {
     const percentual = total ? Math.round((abertas / total) * 100) : 0;
     document.getElementById("openPercent").textContent = `${percentual}%`;
     document.getElementById("progressCircle").style.background =
-        `conic-gradient(var(--primary) ${percentual * 3.6}deg, #edf0f6 0deg)`;
+        `conic-gradient(var(--primary) ${percentual * 3.6}deg, var(--progress-track) 0deg)`;
 }
 
 function criarTexto(tag, classe, texto) {
@@ -456,6 +456,19 @@ function excluirVaga(id) {
 searchInput.addEventListener("input", renderizarVagas);
 filterStatus.addEventListener("change", renderizarVagas);
 filterModality.addEventListener("change", renderizarVagas);
+document.querySelectorAll(".side-nav .menu-item").forEach(link => {
+    link.addEventListener("click", () => {
+        document.querySelectorAll(".side-nav .menu-item").forEach(item => item.classList.remove("active"));
+        link.classList.add("active");
+    });
+});
+document.getElementById("clearFilters").addEventListener("click", () => {
+    searchInput.value = "";
+    filterStatus.value = "todas";
+    filterModality.value = "todas";
+    renderizarVagas();
+    searchInput.focus();
+});
 
 document.getElementById("exportData").addEventListener("click", () => {
     const arquivo = new Blob([JSON.stringify(vagas, null, 2)], { type: "application/json" });

@@ -2,6 +2,8 @@
 
 Aplicação web local para cadastrar e acompanhar oportunidades de emprego. Reúne as informações de cada cargo — descrição, remuneração, requisitos, benefícios, observações internas e situação — em uma interface simples, responsiva e sem dependência de servidor.
 
+**[Abrir aplicação online](https://joaowernerstack.github.io/Controle-de-Vagas/)**
+
 > **Importante:** os dados são gravados somente no navegador e dispositivo em uso. Exporte backups regularmente; não há sincronização em nuvem nem recuperação automática.
 
 ## Sumário
