@@ -5,6 +5,7 @@ const emptyState = document.getElementById("emptyState");
 const searchInput = document.getElementById("searchInput");
 const filterStatus = document.getElementById("filterStatus");
 const filterModality = document.getElementById("filterModality");
+const filterStage = document.getElementById("filterStage");
 const modalTitle = document.getElementById("modalTitle");
 const submitVacancy = document.getElementById("submitVacancy");
 const storageMessage = document.getElementById("storageMessage");
@@ -18,6 +19,7 @@ const chaveTema = "controleVagasTema";
 const statusValidos = ["aberta", "pausada", "encerrada"];
 const modalidadesValidas = ["presencial", "hibrido", "remoto"];
 const contratosValidos = ["clt", "pj", "estagio", "aprendiz", "temporario", "freelancer", "outro"];
+const etapasValidas = ["triagem", "entrevista", "teste", "proposta", "contratada"];
 const nomesStatus = {
     aberta: "Aberta",
     pausada: "Em pausa",
@@ -37,9 +39,17 @@ const nomesContrato = {
     freelancer: "Freelancer",
     outro: "Outro"
 };
+const nomesEtapa = {
+    triagem: "Triagem",
+    entrevista: "Entrevista",
+    teste: "Teste / avaliação",
+    proposta: "Proposta",
+    contratada: "Contratada"
+};
 const camposTexto = [
     "titulo",
     "empresa",
+    "plataforma",
     "area",
     "local",
     "salario",
@@ -48,11 +58,14 @@ const camposTexto = [
     "requisitos",
     "beneficios",
     "observacoes",
-    "prazo"
+    "prazo",
+    "proximaAcao",
+    "retornoEsperado"
 ];
 const camposFormulario = {
     vacancyTitle: "titulo",
     vacancyCompany: "empresa",
+    vacancyPlatform: "plataforma",
     vacancyArea: "area",
     vacancyLocation: "local",
     vacancyContract: "contrato",
@@ -60,6 +73,9 @@ const camposFormulario = {
     vacancySalary: "salario",
     vacancyDeadline: "prazo",
     vacancyStatus: "status",
+    vacancyStage: "etapa",
+    vacancyNextAction: "proximaAcao",
+    vacancyExpectedResult: "retornoEsperado",
     vacancyDescription: "descricao",
     vacancyResponsibilities: "responsabilidades",
     vacancyRequirements: "requisitos",
@@ -78,6 +94,9 @@ const vagasIniciais = [
         salario: "R$ 6.000 a R$ 8.000",
         prazo: "",
         status: "aberta",
+        etapa: "entrevista",
+        proximaAcao: "Agendar entrevista técnica",
+        retornoEsperado: "Confirmar aderência técnica e disponibilidade para iniciar.",
         descricao: "Buscamos uma pessoa desenvolvedora para criar experiências web acessíveis, rápidas e fáceis de usar.",
         responsabilidades: "Construir interfaces com JavaScript; colaborar com design e produto; revisar código.",
         requisitos: "Experiência com HTML, CSS e JavaScript; atenção a acessibilidade e experiência do usuário.",
@@ -95,6 +114,9 @@ const vagasIniciais = [
         salario: "R$ 2.500 a R$ 3.000",
         prazo: "",
         status: "aberta",
+        etapa: "triagem",
+        proximaAcao: "Revisar currículos recebidos",
+        retornoEsperado: "Selecionar candidatos alinhados às atividades administrativas.",
         descricao: "Apoio às rotinas administrativas, organização de documentos e atendimento às áreas internas.",
         responsabilidades: "Atualizar planilhas, organizar arquivos e apoiar o time financeiro.",
         requisitos: "Ensino médio completo e conhecimento básico de planilhas.",
@@ -112,6 +134,9 @@ const vagasIniciais = [
         salario: "A combinar",
         prazo: "",
         status: "pausada",
+        etapa: "teste",
+        proximaAcao: "Retomar avaliação de resultados",
+        retornoEsperado: "Definir o perfil para a próxima fase da campanha.",
         descricao: "Planejar campanhas digitais e acompanhar os resultados dos canais de aquisição.",
         responsabilidades: "Criar calendários de conteúdo, analisar métricas e propor melhorias.",
         requisitos: "Experiência com marketing digital, conteúdo e análise de dados.",
@@ -129,6 +154,9 @@ const vagasIniciais = [
         salario: "R$ 1.500",
         prazo: "",
         status: "encerrada",
+        etapa: "contratada",
+        proximaAcao: "Arquivar o processo",
+        retornoEsperado: "Registrar os resultados finais e confirmar a integração.",
         descricao: "Oportunidade para apoiar os processos de recrutamento e desenvolvimento de pessoas.",
         responsabilidades: "Agendar entrevistas, atualizar controles e apoiar ações de integração.",
         requisitos: "Estar cursando Psicologia, Administração ou áreas relacionadas.",
@@ -157,7 +185,8 @@ function normalizarVagas(dados) {
         const id = String(vaga.id);
         const contrato = vaga.contrato === undefined ? "outro" : vaga.contrato;
         const modalidade = vaga.modalidade === undefined ? "presencial" : vaga.modalidade;
-        if (ids.has(id) || !contratosValidos.includes(contrato) || !modalidadesValidas.includes(modalidade)) return null;
+        const etapa = vaga.etapa === undefined ? "triagem" : vaga.etapa;
+        if (ids.has(id) || !contratosValidos.includes(contrato) || !modalidadesValidas.includes(modalidade) || !etapasValidas.includes(etapa)) return null;
 
         const registro = {
             id: vaga.id,
@@ -165,7 +194,8 @@ function normalizarVagas(dados) {
             empresa: vaga.empresa.trim(),
             contrato,
             modalidade,
-            status: vaga.status
+            status: vaga.status,
+            etapa
         };
         for (const campo of camposTexto) {
             if (campo === "titulo" || campo === "empresa") continue;
@@ -278,6 +308,7 @@ function criarCartao(vaga) {
     const etiquetas = document.createElement("div");
     etiquetas.className = "vacancy-tags";
     if (vaga.area) etiquetas.appendChild(criarTexto("span", "vacancy-tag", vaga.area));
+    if (vaga.plataforma) etiquetas.appendChild(criarTexto("span", "vacancy-tag", `Em ${vaga.plataforma}`));
     etiquetas.appendChild(criarTexto("span", "vacancy-tag", nomesContrato[vaga.contrato]));
     etiquetas.appendChild(criarTexto("span", "vacancy-tag", nomesModalidade[vaga.modalidade]));
 
@@ -292,6 +323,14 @@ function criarCartao(vaga) {
     salarioIcone.className = "fa-solid fa-sack-dollar";
     salario.prepend(salarioIcone, document.createTextNode(" "));
 
+    const etapa = document.createElement("div");
+    etapa.className = "vacancy-stage";
+    const etapaTexto = criarTexto("span", "stage-label", nomesEtapa[vaga.etapa || "triagem"]);
+    const etapaIndice = etapasValidas.indexOf(vaga.etapa || "triagem");
+    etapa.style.setProperty("--stage-progress", `${((etapaIndice + 1) / etapasValidas.length) * 100}%`);
+    etapa.append(criarTexto("strong", "", "Etapa atual"), etapaTexto);
+    if (vaga.proximaAcao) etapa.appendChild(criarTexto("small", "", `Próxima ação: ${vaga.proximaAcao}`));
+
     const preview = criarTexto("p", "vacancy-description", vaga.descricao);
     const detalhes = document.createElement("details");
     detalhes.className = "vacancy-details";
@@ -299,10 +338,13 @@ function criarCartao(vaga) {
     const conteudoDetalhes = document.createElement("div");
     conteudoDetalhes.className = "vacancy-detail-list";
     adicionarDetalhe(conteudoDetalhes, "Descrição da vaga", vaga.descricao);
+    adicionarDetalhe(conteudoDetalhes, "Plataforma onde encontrou a vaga", vaga.plataforma);
     adicionarDetalhe(conteudoDetalhes, "Principais responsabilidades", vaga.responsabilidades);
     adicionarDetalhe(conteudoDetalhes, "Requisitos e qualificações", vaga.requisitos);
     adicionarDetalhe(conteudoDetalhes, "Benefícios", vaga.beneficios);
     adicionarDetalhe(conteudoDetalhes, "Observações internas", vaga.observacoes);
+    adicionarDetalhe(conteudoDetalhes, "Próxima ação", vaga.proximaAcao);
+    adicionarDetalhe(conteudoDetalhes, "Retorno esperado", vaga.retornoEsperado);
     if (vaga.prazo) adicionarDetalhe(conteudoDetalhes, "Prazo para candidatura", formatarPrazo(vaga.prazo));
     detalhes.append(resumo, conteudoDetalhes);
 
@@ -314,15 +356,22 @@ function criarCartao(vaga) {
     btnEditar.setAttribute("aria-label", `Editar vaga ${vaga.titulo}`);
     btnEditar.addEventListener("click", () => editarVaga(vaga.id));
 
+    const btnDuplicar = document.createElement("button");
+    btnDuplicar.type = "button";
+    btnDuplicar.className = "duplicate-btn";
+    btnDuplicar.textContent = "Duplicar";
+    btnDuplicar.setAttribute("aria-label", `Duplicar vaga ${vaga.titulo}`);
+    btnDuplicar.addEventListener("click", () => duplicarVaga(vaga.id));
+
     const btnExcluir = document.createElement("button");
     btnExcluir.type = "button";
     btnExcluir.className = "delete-btn";
     btnExcluir.textContent = "Excluir";
     btnExcluir.setAttribute("aria-label", `Excluir vaga ${vaga.titulo}`);
     btnExcluir.addEventListener("click", () => excluirVaga(vaga.id));
-    actions.append(btnEditar, btnExcluir);
+    actions.append(btnEditar, btnDuplicar, btnExcluir);
 
-    card.append(top, empresa, etiquetas, localizacao, salario, preview, detalhes, actions);
+    card.append(top, empresa, etiquetas, localizacao, salario, etapa, preview, detalhes, actions);
     return card;
 }
 
@@ -330,14 +379,17 @@ function renderizarVagas() {
     const pesquisa = searchInput.value.trim().toLocaleLowerCase("pt-BR");
     const statusSelecionado = filterStatus.value;
     const modalidadeSelecionada = filterModality.value;
+    const etapaSelecionada = filterStage.value;
     const filtradas = vagas.filter(vaga => {
         const textoBusca = [
             vaga.titulo, vaga.empresa, vaga.area, vaga.local, vaga.salario,
-            vaga.descricao, vaga.responsabilidades, vaga.requisitos, vaga.beneficios, vaga.observacoes
+            vaga.descricao, vaga.responsabilidades, vaga.requisitos, vaga.beneficios, vaga.observacoes,
+            vaga.proximaAcao, vaga.retornoEsperado, vaga.plataforma
         ].join(" ").toLocaleLowerCase("pt-BR");
         return textoBusca.includes(pesquisa) &&
             (statusSelecionado === "todas" || vaga.status === statusSelecionado) &&
-            (modalidadeSelecionada === "todas" || vaga.modalidade === modalidadeSelecionada);
+            (modalidadeSelecionada === "todas" || vaga.modalidade === modalidadeSelecionada) &&
+            (etapaSelecionada === "todas" || (vaga.etapa || "triagem") === etapaSelecionada);
     });
 
     grid.replaceChildren();
@@ -453,6 +505,19 @@ function excluirVaga(id) {
     renderizarVagas();
 }
 
+function duplicarVaga(id) {
+    const vaga = vagas.find(item => item.id === id);
+    if (!vaga) return;
+    const copia = JSON.parse(JSON.stringify(vaga));
+    copia.id = typeof crypto !== "undefined" && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    copia.titulo = `${copia.titulo} — cópia`;
+    vagas.push(copia);
+    salvarDados();
+    renderizarVagas();
+}
+
 searchInput.addEventListener("input", renderizarVagas);
 filterStatus.addEventListener("change", renderizarVagas);
 filterModality.addEventListener("change", renderizarVagas);
@@ -466,6 +531,7 @@ document.getElementById("clearFilters").addEventListener("click", () => {
     searchInput.value = "";
     filterStatus.value = "todas";
     filterModality.value = "todas";
+    filterStage.value = "todas";
     renderizarVagas();
     searchInput.focus();
 });

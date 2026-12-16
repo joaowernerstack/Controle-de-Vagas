@@ -1,131 +1,369 @@
+markdown
+
 # Guia do usuário
 
-Este guia explica como registrar e acompanhar oportunidades no Controle de Vagas. O sistema é uma ferramenta local de organização: não publica anúncios nem recebe candidaturas.
+Este guia explica como cadastrar, consultar e acompanhar oportunidades no **Controle de Vagas**.
 
-> **Versão do produto:** 2.0 · **Público:** recrutamento e operação · **Revisado em:** 13/12/2026
+O sistema é uma ferramenta local de organização de oportunidades de emprego. Ele permite registrar informações, acompanhar situações, pesquisar vagas e realizar backups dos dados. Não publica anúncios nem recebe candidaturas.
+
+> **Versão do produto:** 2.0  
+> **Público-alvo:** Recrutamento e operação  
+> **Revisado em:** 13/12/2026
 
 ## Sumário
 
 1. [Abrir a aplicação](#1-abrir-a-aplicação)
 2. [Cadastrar uma vaga](#2-cadastrar-uma-vaga)
 3. [Consultar e atualizar oportunidades](#3-consultar-e-atualizar-oportunidades)
-4. [Situações](#4-situações)
+4. [Situações das vagas](#4-situações-das-vagas)
 5. [Pesquisar e filtrar](#5-pesquisar-e-filtrar)
 6. [Backup: exportar e importar](#6-backup-exportar-e-importar)
 7. [Onde os dados ficam](#7-onde-os-dados-ficam)
 8. [Problemas comuns](#8-problemas-comuns)
-9. [Limites do produto](#9-limites-do-produto)
+9. [Limitações do produto](#9-limitações-do-produto)
+
+---
 
 ## 1. Abrir a aplicação
 
-Abra `index.html`, que fica na raiz do projeto, em um navegador atualizado. Também é possível dar dois cliques nele no Explorador de Arquivos. Não é necessário criar conta ou instalar dependências.
+Abra o arquivo `index.html`, localizado na raiz do projeto, utilizando um navegador atualizado. Também é possível abri-lo com dois cliques pelo Explorador de Arquivos.
 
-Na primeira abertura, aparecem quatro vagas de demonstração para ilustrar o painel. Edite ou exclua esses exemplos antes de usar os seus próprios registros. Depois de salvar a primeira alteração, os dados passam a ser mantidos no navegador.
+Não é necessário criar uma conta ou instalar dependências.
 
-Use o botão **Tema escuro** no cabeçalho para alternar a aparência. A escolha fica salva neste navegador; na primeira visita, o sistema acompanha a preferência de aparência do dispositivo.
+Na primeira abertura, o sistema apresenta quatro vagas de demonstração para ilustrar o funcionamento do painel. Antes de começar a utilizar a aplicação, edite ou exclua esses registros e cadastre suas próprias oportunidades.
+
+Após a primeira alteração, os dados passam a ser armazenados no navegador.
+
+### Alterar o tema
+
+Utilize o botão **Tema escuro**, disponível no cabeçalho, para alternar entre os temas claro e escuro.
+
+A preferência escolhida fica armazenada no navegador. Na primeira visita, a aplicação respeita a preferência de aparência configurada no dispositivo.
 
 ## 2. Cadastrar uma vaga
 
-1. Clique em **Nova vaga** no painel ou em **Adicionar vaga** na lista.
+Para cadastrar uma nova oportunidade:
+
+1. Clique em **Nova vaga**, no painel, ou em **Adicionar vaga**, na lista de oportunidades.
 2. Preencha os campos desejados.
 3. Clique em **Cadastrar vaga**.
 
-Cargo, empresa e descrição são obrigatórios. Os demais campos são opcionais. O navegador valida os campos obrigatórios e impede que o formulário ultrapasse os limites de caracteres indicados abaixo.
+Os campos **Cargo / título da vaga**, **Empresa** e **Descrição da vaga** são obrigatórios. Os demais campos são opcionais.
+
+O navegador valida os campos obrigatórios e respeita os limites de caracteres definidos para cada informação.
 
 ### Campos do cadastro
 
-| Campo | Como preencher |
+| Campo | Descrição e orientações |
 |---|---|
-| Cargo / título da vaga | Nome claro da função, por exemplo, “Analista Financeiro Pleno”. Obrigatório; até 120 caracteres. |
-| Empresa | Nome da empresa contratante. Obrigatório; até 120 caracteres. |
-| Área | Departamento ou especialidade, por exemplo, “Tecnologia”. Até 80 caracteres. |
-| Localização | Cidade, estado ou região. Para trabalho remoto, pode ser informado “Remoto”. Até 120 caracteres. |
-| Tipo de contratação | CLT, PJ, estágio, jovem aprendiz, temporário, freelancer ou outro/não informado. |
-| Modalidade de trabalho | Presencial, híbrido ou remoto. |
-| Salário / faixa salarial | Texto livre, por exemplo, `R$ 4.000 a R$ 5.500`, `R$ 35 por hora` ou `A combinar`. Até 100 caracteres. |
-| Prazo para candidatura | Data limite opcional; use o seletor de data. |
-| Situação da vaga | Aberta, em pausa ou encerrada. |
-| Descrição da vaga | Contexto da oportunidade, objetivo do cargo e informações importantes para apresentar a função. Obrigatória; até 3.000 caracteres. |
-| Principais responsabilidades | Atividades esperadas no dia a dia. Até 2.000 caracteres. |
-| Requisitos e qualificações | Experiência, conhecimentos, formação ou habilidades desejadas. Até 2.000 caracteres. |
-| Benefícios | Benefícios e condições oferecidas. Até 1.000 caracteres. |
-| Observações internas | Anotações para a equipe de recrutamento. Até 2.000 caracteres. |
+| Cargo / título da vaga | Nome da função, por exemplo, `Analista Financeiro Pleno`. Obrigatório. Limite de 120 caracteres. |
+| Empresa | Nome da empresa contratante. Obrigatório. Limite de 120 caracteres. |
+| Plataforma onde encontrou a vaga | Informe o site ou aplicativo em que a oportunidade foi publicada, como LinkedIn, Gupy ou Indeed. Também é possível digitar outra plataforma. Limite de 100 caracteres. |
+| Área | Departamento ou especialidade, por exemplo, `Tecnologia`. Limite de 80 caracteres. |
+| Localização | Cidade, estado ou região. Para oportunidades remotas, pode ser informado `Remoto`. Limite de 120 caracteres. |
+| Tipo de contratação | Selecione CLT, PJ, estágio, jovem aprendiz, temporário, freelancer ou outro/não informado. |
+| Modalidade de trabalho | Selecione presencial, híbrido ou remoto. |
+| Salário / faixa salarial | Informe o valor ou a faixa salarial, por exemplo, `R$ 4.000 a R$ 5.500`, `R$ 35 por hora` ou `A combinar`. Limite de 100 caracteres. |
+| Prazo para candidatura | Informe, opcionalmente, a data limite para candidatura utilizando o seletor de data. |
+| Situação da vaga | Selecione aberta, em pausa ou encerrada. |
+| Descrição da vaga | Apresente o contexto da oportunidade, os objetivos do cargo e as informações relevantes da função. Obrigatória. Limite de 3.000 caracteres. |
+| Principais responsabilidades | Descreva as atividades e responsabilidades esperadas no dia a dia. Limite de 2.000 caracteres. |
+| Requisitos e qualificações | Informe experiências, conhecimentos, formação e habilidades desejadas. Limite de 2.000 caracteres. |
+| Benefícios | Registre os benefícios e as condições oferecidas pela empresa. Limite de 1.000 caracteres. |
+| Observações internas | Utilize para anotações destinadas à equipe de recrutamento. Limite de 2.000 caracteres. |
 
-O texto de **Observações internas** não é publicado em nenhum anúncio, pois esta aplicação não tem integração de publicação. Ainda assim, ele fica visível para qualquer pessoa com acesso ao mesmo navegador e perfil local; não o use para guardar senhas, dados pessoais sensíveis ou informações que não devam ser acessadas por essa pessoa.
+### Atenção às observações internas
+
+O campo **Observações internas** é destinado exclusivamente à organização local da equipe.
+
+As informações não são publicadas em anúncios, pois a aplicação não possui integração com plataformas de divulgação.
+
+Entretanto, essas informações ficam visíveis para qualquer pessoa que tenha acesso ao mesmo perfil do navegador e dispositivo.
+
+Não utilize esse campo para armazenar senhas, dados pessoais sensíveis ou informações confidenciais.
 
 ## 3. Consultar e atualizar oportunidades
 
-Cada cartão mostra cargo, empresa, área, tipo de contratação, modalidade, localização, salário e um trecho da descrição. Clique em **Ver descrição completa e observações** para consultar a descrição completa, responsabilidades, requisitos, benefícios, observações e prazo.
+Cada cartão de oportunidade apresenta um resumo com as principais informações:
 
-- **Editar:** abre o cadastro com os dados atuais. Faça as alterações e clique em **Salvar alterações**.
-- **Situação:** use a lista no próprio cartão para escolher aberta, em pausa ou encerrada.
-- **Excluir:** remove a oportunidade após uma confirmação. A exclusão não pode ser desfeita, exceto pela restauração de um backup que contenha o registro.
+- Cargo ou título da vaga.
+- Nome da empresa.
+- Plataforma onde a oportunidade foi encontrada, quando informada.
+- Área de atuação.
+- Tipo de contratação.
+- Modalidade de trabalho.
+- Localização.
+- Salário ou faixa salarial.
+- Trecho da descrição.
 
-As alterações são salvas automaticamente no navegador. A mensagem junto aos botões de backup indica quando uma gravação ocorreu; se houver falha de armazenamento, a aplicação apresenta um aviso.
+Para consultar todas as informações, clique em **Ver descrição completa e observações**.
 
-## 4. Situações
+Nessa visualização, é possível consultar:
 
-- **Aberta:** o processo está recebendo candidaturas.
-- **Em pausa:** o processo está temporariamente suspenso.
-- **Encerrada:** o processo foi concluído ou cancelado.
+- Descrição completa da vaga.
+- Principais responsabilidades.
+- Requisitos e qualificações.
+- Benefícios.
+- Observações internas.
+- Plataforma onde a vaga foi encontrada.
+- Prazo para candidatura.
 
-O painel mostra a contagem de cada situação. O percentual circular é calculado como `vagas abertas ÷ total de vagas`; vagas pausadas e encerradas permanecem no total.
+### Editar uma vaga
+
+1. Localize a oportunidade desejada.
+2. Clique em **Editar**.
+3. Atualize as informações necessárias.
+4. Clique em **Salvar alterações**.
+
+### Atualizar a situação
+
+Utilize a lista de seleção disponível no próprio cartão para alterar a situação da oportunidade.
+
+As opções disponíveis são:
+
+- Aberta.
+- Em pausa.
+- Encerrada.
+
+### Excluir uma vaga
+
+1. Localize a oportunidade.
+2. Clique em **Excluir**.
+3. Confirme a operação.
+
+A exclusão remove permanentemente o registro do armazenamento local.
+
+Essa operação não pode ser desfeita diretamente. A recuperação só será possível por meio da restauração de um backup que contenha a oportunidade excluída.
+
+### Salvamento automático
+
+As alterações são armazenadas automaticamente no navegador.
+
+A mensagem exibida junto aos botões de backup informa quando ocorreu uma gravação.
+
+Caso aconteça alguma falha no armazenamento, a aplicação apresenta um aviso.
+
+## 4. Situações das vagas
+
+O Controle de Vagas trabalha com três situações:
+
+| Situação | Significado |
+|---|---|
+| Aberta | O processo está recebendo candidaturas. |
+| Em pausa | O processo está temporariamente suspenso. |
+| Encerrada | O processo foi concluído ou cancelado. |
+
+### Indicadores do painel
+
+O painel apresenta a quantidade de oportunidades em cada situação.
+
+O percentual circular representa a proporção de vagas abertas em relação ao total de vagas cadastradas.
+
+O cálculo utilizado é:
+
+`Vagas abertas ÷ Total de vagas × 100`
+
+Vagas pausadas e encerradas também fazem parte do total considerado no cálculo.
 
 ## 5. Pesquisar e filtrar
 
-Digite uma palavra na pesquisa para procurar em cargo, empresa, área, localização, salário, descrição, responsabilidades, requisitos, benefícios e observações.
+A aplicação disponibiliza recursos de pesquisa e filtros para facilitar a localização das oportunidades cadastradas.
 
-Os filtros de situação e modalidade podem ser usados ao mesmo tempo; uma oportunidade precisa corresponder a todos os filtros selecionados. Para voltar a ver todas, selecione **Todas as situações** e **Todas as modalidades** e limpe a pesquisa. A busca ignora diferenças entre maiúsculas e minúsculas, mas não normaliza acentos.
+### Pesquisa por texto
 
-Se nenhum cartão aparecer, confira se a combinação de pesquisa e filtros não está ocultando os resultados.
+Digite uma palavra ou expressão no campo de pesquisa.
+
+A busca considera os seguintes campos:
+
+- Cargo.
+- Empresa.
+- Área.
+- Localização.
+- Salário.
+- Descrição.
+- Responsabilidades.
+- Requisitos.
+- Benefícios.
+- Observações internas.
+- Plataforma onde encontrou a vaga.
+
+A pesquisa não diferencia letras maiúsculas de minúsculas, mas não normaliza acentos.
+
+### Filtros disponíveis
+
+É possível combinar os filtros de:
+
+- Situação da vaga.
+- Modalidade de trabalho.
+- Etapa do processo seletivo.
+
+Os filtros podem ser utilizados simultaneamente. Para uma oportunidade aparecer, ela precisa corresponder a todos os critérios selecionados.
+
+### Limpar os filtros
+
+Para visualizar novamente todas as oportunidades:
+
+1. Selecione **Todas as situações**.
+2. Selecione **Todas as modalidades**.
+3. Selecione **Todas as etapas**.
+4. Limpe o texto do campo de pesquisa.
+
+Se nenhum resultado aparecer, confira se a combinação de pesquisa e filtros não está restringindo os registros exibidos.
 
 ## 6. Backup: exportar e importar
 
-### Exportar
+O sistema disponibiliza recursos de exportação e importação para permitir a cópia e a restauração dos registros.
 
-Clique em **Exportar backup**. O navegador baixa um arquivo JSON chamado `controle-de-vagas-AAAA-MM-DD.json`, em que a data é a data UTC no momento da exportação. Guarde uma cópia em um local seguro fora do navegador.
+Os arquivos de backup utilizam o formato JSON.
 
-### Importar
+### Exportar backup
 
-1. Clique em **Importar backup** e selecione um arquivo JSON válido.
-2. Confira a confirmação: a importação **substitui toda a lista atual**, não acrescenta vagas.
-3. Confirme para restaurar o conteúdo.
+Para criar uma cópia dos dados:
 
-Um arquivo malformado, com IDs duplicados, cargo/empresa vazios ou situação inválida é rejeitado. Uma lista vazia (`[]`) é válida e, após confirmação, remove todos os registros atuais. Antes de importar, exporte a lista existente se quiser poder recuperá-la.
+1. Clique em **Exportar backup**.
+2. Aguarde o download do arquivo.
+3. Armazene o arquivo em um local seguro, fora do navegador.
+
+O arquivo será gerado com o seguinte padrão de nomenclatura:
+
+`controle-de-vagas-AAAA-MM-DD.json`
+
+A data utilizada no nome corresponde à data UTC do momento da exportação.
+
+Recomenda-se realizar backups periódicos, especialmente antes de alterações importantes ou operações de importação.
+
+### Importar backup
+
+Para restaurar os dados:
+
+1. Clique em **Importar backup**.
+2. Selecione um arquivo JSON válido.
+3. Leia a mensagem de confirmação.
+4. Confirme a operação para restaurar os registros.
+
+> **Atenção:** A importação substitui toda a lista atual de oportunidades. Ela não adiciona os registros do arquivo aos registros existentes.
+
+### Validação do arquivo
+
+O sistema rejeita arquivos que apresentem:
+
+- Estrutura JSON inválida.
+- Identificadores duplicados.
+- Cargo vazio.
+- Empresa vazia.
+- Situação inválida.
+
+Uma lista vazia (`[]`) é considerada válida. Portanto, sua importação, após confirmação, remove todos os registros existentes.
+
+Antes de importar qualquer arquivo, exporte um backup da lista atual caso queira preservar a possibilidade de recuperação.
 
 ## 7. Onde os dados ficam
 
-Os dados ficam no `localStorage` do navegador, no perfil e dispositivo usados para abrir a aplicação. Eles:
+Os registros são armazenados no `localStorage` do navegador, vinculados ao perfil e ao dispositivo utilizados para acessar a aplicação.
 
-- não são enviados a um servidor;
-- não são sincronizados entre dispositivos ou navegadores;
-- podem ser apagados ao limpar os dados do site/navegador ou ao usar uma janela privada;
-- são atualizados entre abas abertas no mesmo navegador e origem.
+Isso significa que:
 
-Esta versão usa a chave `controleVagasEmprego_v1`. A antiga chave `controleVagas`, usada pela versão de estacionamento, não é sobrescrita nem convertida automaticamente.
+- Os dados não são enviados para um servidor.
+- Não existe sincronização automática entre dispositivos.
+- Os dados não são compartilhados entre navegadores diferentes.
+- Os registros podem ser apagados ao limpar os dados do site ou do navegador.
+- O uso de janelas privadas pode impedir a persistência dos dados.
+- As alterações podem ser atualizadas entre abas abertas na mesma origem e no mesmo navegador.
 
-Como os dados não são criptografados nem protegidos por usuário e senha, qualquer pessoa que utilize o mesmo perfil do navegador pode ver as vagas e as observações internas. Não use o sistema para armazenar senhas ou informações pessoais sensíveis.
+### Chave de armazenamento
+
+A versão atual utiliza a seguinte chave:
+
+`controleVagasEmprego_v1`
+
+A antiga chave `controleVagas`, utilizada pela versão de estacionamento, não é sobrescrita nem convertida automaticamente.
+
+### Segurança e privacidade
+
+Os dados armazenados localmente não possuem criptografia própria nem proteção por usuário e senha.
+
+Qualquer pessoa com acesso ao mesmo perfil do navegador poderá visualizar as oportunidades cadastradas e suas respectivas observações internas.
+
+Por esse motivo:
+
+- Não armazene senhas.
+- Não registre dados pessoais sensíveis.
+- Não utilize o sistema como repositório de informações confidenciais.
+- Mantenha cópias de segurança em locais protegidos.
 
 ## 8. Problemas comuns
 
 ### Meus registros não aparecem
 
-Confira se está usando o mesmo navegador, perfil e modo de navegação em que cadastrou as vagas. Verifique também os filtros e o texto de pesquisa. Dados de `localStorage` não acompanham o usuário para outro dispositivo.
+Verifique se está utilizando:
+
+- O mesmo dispositivo.
+- O mesmo navegador.
+- O mesmo perfil de usuário.
+- O mesmo modo de navegação utilizado anteriormente.
+
+Confira também se existem filtros ou termos de pesquisa ativos.
+
+Lembre-se de que os dados armazenados no `localStorage` não são transferidos automaticamente para outros dispositivos.
 
 ### A aplicação mostra exemplos em vez dos meus dados
 
-Pode estar aberta em outro perfil/navegador ou os dados locais podem ter sido apagados. Se tiver um backup JSON, use **Importar backup**. Não confirme a importação sem antes guardar uma cópia da lista atual, se houver registros importantes.
+Isso pode acontecer quando:
 
-Se o navegador avisar que os dados locais estão inválidos, a aplicação inicia com exemplos. Restaure um backup conhecido antes de continuar a editar: uma gravação posterior pode substituir os dados inválidos locais.
+- A aplicação foi aberta em outro navegador ou perfil.
+- Os dados locais foram apagados.
+- O armazenamento local apresentou informações inválidas.
 
-### Não consigo salvar
+Se existir um backup JSON, utilize a opção **Importar backup** para recuperar os registros.
 
-Verifique se o navegador permite armazenamento local e se não está em modo privado com armazenamento restrito. Exporte um backup após recuperar o acesso aos dados.
+Antes da importação, exporte uma cópia dos dados atuais, caso ainda existam informações importantes.
 
-### Fonte ou ícones não carregam
+Se o navegador identificar dados locais inválidos, a aplicação poderá iniciar com os registros de demonstração.
 
-Google Fonts e Font Awesome são obtidos pela internet. Sem conexão, as funções principais continuam disponíveis, mas a fonte ou alguns ícones podem ser substituídos.
+Nesse caso, restaure um backup conhecido antes de continuar utilizando o sistema, pois uma gravação posterior poderá substituir os dados locais inválidos.
 
-## 9. Limites do produto
+### Não consigo salvar as informações
 
-O Controle de Vagas cadastra oportunidades e seus detalhes. Não acompanha candidatos, currículos, entrevistas, aprovações, contratação, publicação em portais ou histórico de alterações. Ele não oferece login, permissões nem colaboração remota.
+Verifique se:
+
+- O navegador permite armazenamento local.
+- A aplicação não está sendo executada em um ambiente com armazenamento restrito.
+- Não está utilizando uma janela privada com limitações de armazenamento.
+
+Após recuperar o acesso aos dados, realize uma exportação de backup.
+
+### Fontes ou ícones não carregam
+
+A aplicação utiliza recursos externos:
+
+- Google Fonts, para carregamento das fontes.
+- Font Awesome, para os ícones.
+
+Esses recursos dependem de conexão com a internet.
+
+Sem conexão, as funcionalidades principais continuam disponíveis, mas algumas fontes e representações de ícones poderão ser substituídas.
+
+## 9. Limitações do produto
+
+O Controle de Vagas foi desenvolvido para organizar oportunidades de emprego de maneira local e simplificada.
+
+A versão atual não oferece:
+
+- Cadastro e gerenciamento de candidatos.
+- Armazenamento e gerenciamento de currículos.
+- Controle de etapas de entrevistas.
+- Acompanhamento de aprovações e contratações.
+- Publicação de vagas em portais de emprego.
+- Histórico de alterações dos registros.
+- Login e gerenciamento de usuários.
+- Controle de permissões de acesso.
+- Colaboração entre diferentes usuários.
+- Sincronização de informações entre dispositivos.
+
+Essas funcionalidades não fazem parte do escopo implementado da versão 2.0.
+
+---
+
+**Controle de Vagas — Versão 2.0**
+
+Documentação destinada a orientar o uso correto da aplicação e preservar a integridade das informações armazenadas localmente.

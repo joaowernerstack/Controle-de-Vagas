@@ -897,7 +897,7 @@ a {
 
 .filters {
     display: grid;
-    grid-template-columns: minmax(180px, 1fr) minmax(150px, 190px) minmax(150px, 190px);
+    grid-template-columns: minmax(180px, 1fr) repeat(3, minmax(150px, 190px));
     gap: 8px;
     margin-bottom: 11px;
 }
@@ -1155,6 +1155,47 @@ a {
     flex: 0 0 auto;
 }
 
+.vacancy-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3px 8px;
+    margin: 0 0 8px;
+    padding: 7px 8px 8px;
+    overflow: hidden;
+    border: 1px solid rgba(86, 103, 245, .12);
+    border-radius: 4px;
+    background: var(--surface-soft);
+}
+
+.vacancy-stage::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary) var(--stage-progress), var(--progress-track) var(--stage-progress));
+    content: "";
+}
+
+.vacancy-stage strong {
+    color: var(--muted);
+    font-size: 7px;
+}
+
+.vacancy-stage .stage-label {
+    color: var(--primary);
+    font-size: 7px;
+    font-weight: 800;
+}
+
+.vacancy-stage small {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: 7px;
+    overflow-wrap: anywhere;
+}
+
 .vacancy-description {
     display: -webkit-box;
     overflow: hidden;
@@ -1245,6 +1286,12 @@ a {
     border-color: var(--border);
     background: var(--surface);
     color: var(--muted);
+}
+
+.vacancy-actions .duplicate-btn {
+    border-color: rgba(21, 150, 108, .12);
+    background: rgba(21, 150, 108, .055);
+    color: var(--green);
 }
 
 .vacancy-actions .delete-btn:hover {

@@ -46,10 +46,13 @@ Abra `http://localhost:8000`. Esse servidor serve apenas os arquivos estáticos;
 ## Recursos
 
 - Cadastro e edição de oportunidades e informações detalhadas.
+- Registro da plataforma onde a vaga foi encontrada, como LinkedIn, Gupy ou Indeed.
 - Alternância entre tema claro e escuro, com preferência salva no navegador.
 - Situação aberta, em pausa ou encerrada, atualizável no cartão da vaga.
 - Indicadores por situação e percentual de oportunidades abertas.
 - Pesquisa textual e filtros por situação e modalidade de trabalho.
+- Etapas do processo, próxima ação e retorno esperado em cada oportunidade.
+- Filtro por etapa e duplicação rápida de registros.
 - Exportação e importação de backup JSON com validação e confirmação de substituição.
 - Persistência local, sincronização entre abas da mesma origem e layout responsivo.
 
@@ -69,22 +72,9 @@ Comece pela [Central de documentação](docs/Central%20de%20documenta%C3%A7%C3%A
 
 O projeto usa HTML, CSS e JavaScript nativos. `localStorage` guarda os dados; Google Fonts e Font Awesome fornecem recursos visuais externos. Não há framework, processo de build ou dependências npm.
 
-```text
-.
-├── README.md
-├── index.html
-├── css/
-│   └── style.css
-├── js/
-│   └── script.js
-├── docs/
-│   ├── Central de documentação.MD
-│   ├── GUIA_DO_USUARIO.md
-│   ├── REGRAS_DE_NEGOCIO.md
-│   ├── HISTORIAS_DE_USUARIO.md
-│   ├── GUIA_TECNICO.md
-│   └── HISTORICO_E_DECISOES.md
-```
+## Créditos
+
+Este projeto foi desenvolvido com apoio do [GitHub Copilot](https://github.com/features/copilot).
 
 ## Escopo
 

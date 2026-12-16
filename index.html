@@ -154,6 +154,11 @@
                         <option value="todas">Todas as modalidades</option><option value="presencial">Presencial</option><option value="hibrido">Híbrido</option><option value="remoto">Remoto</option>
                     </select>
                 </label>
+                <label class="select-wrap"><span class="sr-only">Filtrar por etapa</span><i class="fa-solid fa-route" aria-hidden="true"></i>
+                    <select id="filterStage" aria-label="Filtrar por etapa">
+                        <option value="todas">Todas as etapas</option><option value="triagem">Triagem</option><option value="entrevista">Entrevista</option><option value="teste">Teste / avaliação</option><option value="proposta">Proposta</option><option value="contratada">Contratada</option>
+                    </select>
+                </label>
             </div>
 
             <div class="data-toolbar">
@@ -198,6 +203,13 @@
                         <input type="text" id="vacancyCompany" placeholder="Nome da empresa" maxlength="120" required>
                     </div>
                     <div class="form-field">
+                        <label for="vacancyPlatform">Plataforma onde encontrou a vaga</label>
+                        <input type="text" id="vacancyPlatform" list="vacancyPlatformOptions" placeholder="Ex.: LinkedIn, Gupy, Indeed" maxlength="100">
+                        <datalist id="vacancyPlatformOptions">
+                            <option value="LinkedIn"><option value="Gupy"><option value="Indeed"><option value="InfoJobs"><option value="Glassdoor"><option value="Catho"><option value="Site da empresa"><option value="Outro">
+                        </datalist>
+                    </div>
+                    <div class="form-field">
                         <label for="vacancyArea">Área</label>
                         <input type="text" id="vacancyArea" placeholder="Ex.: Marketing, Tecnologia" maxlength="80">
                     </div>
@@ -225,9 +237,21 @@
                         <label for="vacancyStatus">Situação da vaga</label>
                         <select id="vacancyStatus"><option value="aberta">Aberta — recebendo candidaturas</option><option value="pausada">Em pausa — suspensa temporariamente</option><option value="encerrada">Encerrada — processo concluído/cancelado</option></select>
                     </div>
+                    <div class="form-field">
+                        <label for="vacancyStage">Etapa atual</label>
+                        <select id="vacancyStage"><option value="triagem">Triagem</option><option value="entrevista">Entrevista</option><option value="teste">Teste / avaliação</option><option value="proposta">Proposta</option><option value="contratada">Contratada</option></select>
+                    </div>
+                    <div class="form-field">
+                        <label for="vacancyNextAction">Próxima ação</label>
+                        <input type="text" id="vacancyNextAction" placeholder="Ex.: Agendar entrevista com o gestor" maxlength="150">
+                    </div>
                     <div class="form-field full-width">
                         <label for="vacancyDescription">Descrição da vaga <span>*</span></label>
                         <textarea id="vacancyDescription" rows="4" maxlength="3000" placeholder="Apresente a oportunidade, o time e o objetivo do cargo." required></textarea>
+                    </div>
+                    <div class="form-field full-width">
+                        <label for="vacancyExpectedResult">Retorno esperado</label>
+                        <textarea id="vacancyExpectedResult" rows="3" maxlength="2000" placeholder="Defina o que se espera alcançar ao concluir esta etapa."></textarea>
                     </div>
                     <div class="form-field full-width">
                         <label for="vacancyResponsibilities">Principais responsabilidades</label>

@@ -1,167 +1,234 @@
-# Histórias de usuário
+# Histórias de Usuário
 
-Necessidades funcionais da versão 2.0 descritas na perspectiva de quem organiza vagas de emprego. Cada história tem critérios verificáveis e ligações às [regras de negócio](REGRAS_DE_NEGOCIO.md).
+Este documento especifica os requisitos funcionais do **Controle de Vagas — versão 2.0**, organizados sob a perspectiva dos usuários do sistema.
 
-> **Versão:** 2.0 · **Público:** produto e qualidade · **Situação:** histórias correspondentes ao escopo já implementado
+As histórias de usuário descrevem as funcionalidades contempladas no escopo atual do produto e estabelecem critérios de aceite objetivos, verificáveis e vinculados às respectivas regras de negócio.
+
+> **Versão:** 2.0  
+> **Classificação:** Especificação funcional  
+> **Público-alvo:** Produto, desenvolvimento e qualidade de software  
+> **Status:** Implementado
 
 ## Sumário
 
-- [US-001 — Registrar uma oportunidade](#us-001--registrar-uma-oportunidade)
-- [US-002 — Consultar os detalhes](#us-002--consultar-os-detalhes)
-- [US-003 — Acompanhar a situação](#us-003--acompanhar-a-situação)
-- [US-004 — Localizar oportunidades](#us-004--localizar-oportunidades)
-- [US-005 — Editar uma oportunidade](#us-005--editar-uma-oportunidade)
-- [US-006 — Excluir uma oportunidade](#us-006--excluir-uma-oportunidade)
-- [US-007 — Manter os dados localmente](#us-007--manter-os-dados-localmente)
-- [US-008 — Fazer backup e restaurar](#us-008--fazer-backup-e-restaurar)
-- [US-009 — Entender o resumo do recrutamento](#us-009--entender-o-resumo-do-recrutamento)
+- [US-001 — Cadastro de oportunidades](#us-001--cadastro-de-oportunidades)
+- [US-002 — Consulta de oportunidades](#us-002--consulta-de-oportunidades)
+- [US-003 — Gerenciamento de situações](#us-003--gerenciamento-de-situações)
+- [US-004 — Pesquisa e filtragem](#us-004--pesquisa-e-filtragem)
+- [US-005 — Edição de oportunidades](#us-005--edição-de-oportunidades)
+- [US-006 — Exclusão de oportunidades](#us-006--exclusão-de-oportunidades)
+- [US-007 — Persistência local de dados](#us-007--persistência-local-de-dados)
+- [US-008 — Exportação e importação de dados](#us-008--exportação-e-importação-de-dados)
+- [US-009 — Indicadores gerenciais](#us-009--indicadores-gerenciais)
 - [Matriz de rastreabilidade](#matriz-de-rastreabilidade)
+- [Restrições de escopo](#restrições-de-escopo)
 
-## US-001 — Registrar uma oportunidade
+---
 
-**Como** pessoa responsável por organizar vagas,  
-**quero** registrar uma oportunidade com cargo, empresa, descrição e informações complementares,  
-**para** manter os dados necessários do processo seletivo em um só lugar.
+## US-001 — Cadastro de oportunidades
 
-**Regras relacionadas:** RN-001 a RN-009, RN-021.
+**História**
 
-### Critérios de aceite
+Como responsável pelo gerenciamento de oportunidades,  
+quero cadastrar vagas com informações profissionais e complementares,  
+para centralizar os registros e manter os dados organizados.
 
-1. **Dado** o formulário aberto, **quando** cargo, empresa ou descrição estiver vazio e a pessoa tentar enviar, **então** o navegador impede o envio.
-2. **Dado** que os três campos obrigatórios foram preenchidos, **quando** a pessoa cadastrar a vaga, **então** a oportunidade aparece na lista e os campos informados são mantidos.
-3. **Dado** que salário, requisitos, benefícios ou observações não foram preenchidos, **quando** a pessoa salvar uma oportunidade válida, **então** o cadastro é aceito.
-4. **Dado** que um campo atingiu seu limite de caracteres, **quando** a pessoa continuar digitando, **então** o formulário respeita o limite definido para aquele campo.
-
-## US-002 — Consultar os detalhes
-
-**Como** pessoa que revisa oportunidades,  
-**quero** consultar a descrição completa, responsabilidades, requisitos, benefícios, observações e prazo,  
-**para** compreender a vaga sem abrir ou editar o formulário.
-
-**Regras relacionadas:** RN-002, RN-004 a RN-007, RN-009, RN-015.
+**Regras de negócio relacionadas:** RN-001 a RN-009 e RN-021.
 
 ### Critérios de aceite
 
-1. **Dado** um cartão de vaga, **quando** a pessoa expandir **Ver descrição completa e observações**, **então** os detalhes preenchidos são apresentados.
-2. **Dado** um campo opcional sem valor, **quando** os detalhes forem expandidos, **então** o sistema não inventa um valor para esse campo.
-3. **Dado** que a vaga tem texto digitado pelo usuário, **quando** ele aparece no cartão ou nos detalhes, **então** é exibido como texto, não interpretado como HTML.
+1. O sistema deve impedir o envio do formulário quando os campos obrigatórios — cargo, empresa e descrição — não estiverem preenchidos.
+2. O sistema deve permitir o cadastramento quando todos os campos obrigatórios apresentarem valores válidos.
+3. Os campos opcionais devem permitir o cadastro sem preenchimento.
+4. O formulário deve respeitar os limites de caracteres estabelecidos para cada campo.
+5. Após o cadastramento bem-sucedido, a oportunidade deve ser apresentada na listagem e seus dados devem ser persistidos no armazenamento local.
 
-## US-003 — Acompanhar a situação
+## US-002 — Consulta de oportunidades
 
-**Como** pessoa responsável pelo recrutamento,  
-**quero** marcar uma vaga como aberta, em pausa ou encerrada,  
-**para** identificar rapidamente o estado atual do processo seletivo.
+**História**
 
-**Regras relacionadas:** RN-010 a RN-012, RN-019, RN-020.
+Como usuário responsável pela consulta de vagas,  
+quero visualizar as informações completas de uma oportunidade,  
+para analisar seus requisitos e características sem acessar o formulário de edição.
 
-### Critérios de aceite
-
-1. **Dado** um cartão de vaga, **quando** a pessoa escolher uma situação, **então** o cartão e os indicadores refletem a nova situação.
-2. **Dado** que a situação foi alterada, **quando** a lista for recarregada e o armazenamento local estiver disponível, **então** a alteração permanece.
-3. **Dado** que uma vaga está em qualquer situação válida, **quando** a pessoa selecionar outra situação válida, **então** a mudança é permitida sem exigir uma sequência específica de transições.
-
-## US-004 — Localizar oportunidades
-
-**Como** pessoa que consulta a lista,  
-**quero** pesquisar por palavras e filtrar por situação e modalidade,  
-**para** encontrar as oportunidades relevantes com rapidez.
-
-**Regras relacionadas:** RN-016 a RN-018.
+**Regras de negócio relacionadas:** RN-002, RN-004 a RN-007, RN-009 e RN-015.
 
 ### Critérios de aceite
 
-1. **Dado** um termo de busca, **quando** ele existir em um dos campos pesquisáveis, **então** as vagas correspondentes são exibidas sem diferenciar maiúsculas de minúsculas.
-2. **Dado** filtros de situação e modalidade selecionados, **quando** a lista for exibida, **então** cada resultado corresponde ao termo e a todos os filtros ativos.
-3. **Dado** que nenhum registro corresponde à busca ou aos filtros, **quando** a lista for atualizada, **então** o estado vazio orienta a pessoa a rever a pesquisa.
-4. **Dado** que há filtros ativos, **quando** o painel atualizar os indicadores, **então** os totais continuam baseados na lista completa, não apenas nos cartões filtrados.
+1. O sistema deve disponibilizar a visualização detalhada das informações por meio da opção **Ver descrição completa e observações**.
+2. A visualização deve apresentar os dados complementares cadastrados, incluindo descrição, responsabilidades, requisitos, benefícios, observações e prazo.
+3. Campos opcionais sem preenchimento não devem apresentar informações fictícias ou valores indevidos.
+4. Os conteúdos informados pelo usuário devem ser renderizados como texto, sem execução ou interpretação de código HTML.
 
-## US-005 — Editar uma oportunidade
+## US-003 — Gerenciamento de situações
 
-**Como** pessoa responsável pelo cadastro,  
-**quero** corrigir ou atualizar uma vaga existente,  
-**para** manter seus dados atuais sem criar outro registro.
+**História**
 
-**Regras relacionadas:** RN-001 a RN-009, RN-013, RN-021.
+Como responsável pelo acompanhamento das oportunidades,  
+quero atualizar a situação de cada vaga,  
+para manter o controle do andamento dos processos seletivos.
 
-### Critérios de aceite
-
-1. **Dado** um cartão existente, **quando** a pessoa selecionar **Editar**, **então** o formulário abre preenchido com os valores atuais.
-2. **Dado** que a pessoa salvou alterações válidas, **quando** o formulário for enviado, **então** o registro original é atualizado e seu ID é preservado.
-3. **Dado** que a pessoa fecha ou cancela a edição, **quando** nenhuma alteração for salva, **então** os dados persistidos permanecem inalterados.
-
-## US-006 — Excluir uma oportunidade
-
-**Como** pessoa responsável pela lista,  
-**quero** remover vagas que não devem mais ser acompanhadas,  
-**para** manter a lista organizada.
-
-**Regras relacionadas:** RN-014, RN-021.
+**Regras de negócio relacionadas:** RN-010 a RN-012, RN-019 e RN-020.
 
 ### Critérios de aceite
 
-1. **Dado** que a pessoa seleciona **Excluir**, **quando** a confirmação for cancelada, **então** a vaga permanece na lista.
-2. **Dado** que a pessoa confirma a exclusão, **quando** a operação termina, **então** a vaga deixa a lista e o estado local é atualizado.
-3. **Dado** que uma vaga foi excluída, **quando** for necessário recuperá-la, **então** a pessoa precisa importar um backup que contenha esse registro; não existe desfazer.
+1. O sistema deve disponibilizar as situações: aberta, em pausa e encerrada.
+2. A alteração da situação deve atualizar imediatamente a identificação apresentada no cartão e os indicadores correspondentes.
+3. As alterações devem permanecer disponíveis após a atualização da página, desde que o armazenamento local esteja operacional.
+4. O sistema deve permitir a transição entre quaisquer situações válidas, sem estabelecer uma sequência obrigatória.
 
-## US-007 — Manter os dados localmente
+## US-004 — Pesquisa e filtragem
 
-**Como** pessoa que usa a aplicação,  
-**quero** que minhas alterações sejam salvas no navegador,  
-**para** continuar o trabalho após recarregar a página sem depender de um servidor.
+**História**
 
-**Regras relacionadas:** RN-021 a RN-024, RN-031 a RN-033.
+Como usuário responsável pela consulta das oportunidades,  
+quero pesquisar registros e aplicar filtros,  
+para localizar vagas conforme critérios específicos.
 
-### Critérios de aceite
-
-1. **Dado** que o armazenamento local está disponível, **quando** uma alteração for concluída, **então** a lista é gravada no `localStorage`.
-2. **Dado** que a página é reaberta na mesma origem e perfil, **quando** os dados locais forem válidos, **então** a lista é carregada novamente.
-3. **Dado** que outra aba da mesma origem salva uma lista válida, **quando** o navegador emitir o evento `storage`, **então** a aba atual atualiza sua lista.
-4. **Dado** que o armazenamento falha, **quando** a aplicação tenta gravar, **então** uma mensagem de falha é apresentada; a pessoa não deve considerar a alteração como persistida.
-
-## US-008 — Fazer backup e restaurar
-
-**Como** pessoa responsável pelos registros,  
-**quero** exportar uma cópia e restaurar uma lista de oportunidades,  
-**para** proteger os dados e transportá-los entre origens ou dispositivos.
-
-**Regras relacionadas:** RN-025 a RN-030.
+**Regras de negócio relacionadas:** RN-016 a RN-018.
 
 ### Critérios de aceite
 
-1. **Dado** o estado atual da aplicação, **quando** a pessoa exportar, **então** o navegador baixa um arquivo JSON com a lista de oportunidades.
-2. **Dado** um backup JSON válido, **quando** a pessoa confirmar a importação, **então** a lista atual é substituída pelos registros normalizados do arquivo.
-3. **Dado** um JSON malformado ou registros inválidos, **quando** a pessoa tentar importar, **então** a aplicação rejeita o arquivo e preserva a lista atual.
-4. **Dado** um backup contendo `[]`, **quando** a pessoa confirmar a importação, **então** todos os registros atuais são removidos.
-5. **Dado** que a pessoa cancela a confirmação de importação, **quando** a operação é interrompida, **então** a lista atual permanece inalterada.
+1. O mecanismo de pesquisa deve localizar oportunidades com base nos campos definidos como pesquisáveis.
+2. A pesquisa deve ignorar diferenças entre letras maiúsculas e minúsculas.
+3. O sistema deve permitir a aplicação simultânea dos filtros de situação e modalidade de trabalho.
+4. Os resultados apresentados devem atender simultaneamente ao termo pesquisado e aos filtros selecionados.
+5. Quando não houver resultados correspondentes, o sistema deve apresentar um estado vazio com orientação para revisão dos critérios.
+6. Os indicadores gerenciais devem considerar a totalidade dos registros, independentemente dos filtros aplicados à listagem.
 
-## US-009 — Entender o resumo do recrutamento
+## US-005 — Edição de oportunidades
 
-**Como** pessoa que acompanha as oportunidades,  
-**quero** ver totais e distribuição por situação,  
-**para** entender rapidamente quantas vagas estão em andamento.
+**História**
 
-**Regras relacionadas:** RN-019 e RN-020.
+Como responsável pela manutenção dos registros,  
+quero editar oportunidades cadastradas,  
+para atualizar informações sem gerar registros duplicados.
+
+**Regras de negócio relacionadas:** RN-001 a RN-009, RN-013 e RN-021.
 
 ### Critérios de aceite
 
-1. **Dado** qualquer conjunto de oportunidades, **quando** o painel for exibido, **então** mostra o total e as quantidades abertas, em pausa e encerradas.
-2. **Dado** que existam vagas, **quando** o percentual for calculado, **então** representa a fração de vagas abertas sobre o total e é arredondado para um inteiro.
-3. **Dado** que a lista está vazia, **quando** o painel for exibido, **então** o percentual é `0%`.
+1. A opção **Editar** deve disponibilizar o formulário preenchido com as informações atualmente registradas.
+2. O sistema deve validar os campos obrigatórios durante o processo de atualização.
+3. Após a confirmação das alterações, o registro original deve ser atualizado, preservando seu identificador.
+4. O cancelamento da edição deve preservar integralmente os dados anteriormente persistidos.
+
+## US-006 — Exclusão de oportunidades
+
+**História**
+
+Como responsável pela administração da listagem,  
+quero excluir oportunidades que não precisam mais ser acompanhadas,  
+para manter a base de registros atualizada.
+
+**Regras de negócio relacionadas:** RN-014 e RN-021.
+
+### Critérios de aceite
+
+1. O sistema deve solicitar confirmação antes de executar a exclusão.
+2. Caso a operação seja cancelada, o registro deve permanecer inalterado.
+3. Após a confirmação, a oportunidade deve ser removida da listagem e do armazenamento local.
+4. O sistema não deve disponibilizar funcionalidade de desfazer a exclusão.
+5. A recuperação de um registro excluído deve ocorrer exclusivamente mediante importação de um backup que contenha a respectiva oportunidade.
+
+## US-007 — Persistência local de dados
+
+**História**
+
+Como usuário da aplicação,  
+quero que os registros sejam armazenados localmente no navegador,  
+para preservar as informações entre diferentes acessos sem depender de infraestrutura de servidor.
+
+**Regras de negócio relacionadas:** RN-021 a RN-024 e RN-031 a RN-033.
+
+### Critérios de aceite
+
+1. O sistema deve persistir as alterações no `localStorage` após operações válidas.
+2. Ao iniciar a aplicação, os registros válidos devem ser recuperados do armazenamento local.
+3. A persistência deve respeitar a origem e o perfil do navegador utilizados no acesso.
+4. Alterações realizadas em outras abas da mesma origem devem ser reconhecidas por meio do evento `storage`.
+5. Em caso de falha de armazenamento, o sistema deve apresentar uma indicação explícita de erro.
+6. Uma operação cuja persistência tenha falhado não deve ser apresentada ao usuário como efetivamente salva.
+
+## US-008 — Exportação e importação de dados
+
+**História**
+
+Como responsável pela integridade dos registros,  
+quero exportar e importar arquivos de backup,  
+para preservar os dados e possibilitar sua restauração em outro ambiente compatível.
+
+**Regras de negócio relacionadas:** RN-025 a RN-030.
+
+### Critérios de aceite
+
+1. O sistema deve permitir a exportação da lista de oportunidades em formato JSON.
+2. O arquivo exportado deve conter os registros existentes no momento da operação.
+3. A importação deve validar a estrutura do arquivo e a integridade dos registros antes de substituir os dados atuais.
+4. Arquivos malformados ou com registros inválidos devem ser rejeitados, sem alteração da lista atualmente armazenada.
+5. A importação de um arquivo válido deve substituir integralmente a lista atual pelos registros importados.
+6. A importação de uma lista vazia (`[]`) deve ser aceita e resultar na remoção de todos os registros existentes.
+7. O cancelamento da confirmação de importação deve preservar integralmente os dados atuais.
+
+## US-009 — Indicadores gerenciais
+
+**História**
+
+Como responsável pelo acompanhamento das oportunidades,  
+quero visualizar indicadores consolidados por situação,  
+para avaliar a distribuição dos registros e acompanhar o volume de vagas abertas.
+
+**Regras de negócio relacionadas:** RN-019 e RN-020.
+
+### Critérios de aceite
+
+1. O painel deve apresentar o total de oportunidades cadastradas.
+2. O painel deve apresentar a quantidade de vagas abertas, em pausa e encerradas.
+3. O percentual de vagas abertas deve ser calculado considerando a relação entre vagas abertas e total de oportunidades cadastradas.
+4. O percentual apresentado deve ser arredondado para um número inteiro.
+5. Quando não existirem oportunidades cadastradas, o percentual deve apresentar o valor `0%`.
+6. Os indicadores devem permanecer independentes dos critérios de pesquisa e filtragem aplicados à listagem.
+
+---
 
 ## Matriz de rastreabilidade
 
-| História | Regras relacionadas | Parte principal da aplicação |
-|---|---|---|
-| US-001 | RN-001–RN-009, RN-021 | Formulário de cadastro |
-| US-002 | RN-002, RN-004–RN-007, RN-009, RN-015 | Detalhes expansíveis do cartão |
-| US-003 | RN-010–RN-012, RN-019–RN-020 | Seletor de situação e painel |
-| US-004 | RN-016–RN-018 | Pesquisa e filtros |
-| US-005 | RN-001–RN-009, RN-013, RN-021 | Modal de edição |
-| US-006 | RN-014, RN-021 | Exclusão com confirmação |
-| US-007 | RN-021–RN-024, RN-031–RN-033 | `localStorage` e sincronização entre abas |
-| US-008 | RN-025–RN-030 | Exportação e importação JSON |
-| US-009 | RN-019–RN-020 | Indicadores e gráfico de situação |
+A matriz relaciona os requisitos funcionais às regras de negócio e aos respectivos componentes da aplicação.
 
-## Fora destas histórias
+| ID | Requisito funcional | Regras relacionadas | Componente |
+|---|---|---|---|
+| US-001 | Cadastro de oportunidades | RN-001 a RN-009, RN-021 | Formulário de cadastro |
+| US-002 | Consulta de oportunidades | RN-002, RN-004 a RN-007, RN-009, RN-015 | Visualização detalhada |
+| US-003 | Gerenciamento de situações | RN-010 a RN-012, RN-019 e RN-020 | Cartões e indicadores |
+| US-004 | Pesquisa e filtragem | RN-016 a RN-018 | Pesquisa e filtros |
+| US-005 | Edição de oportunidades | RN-001 a RN-009, RN-013, RN-021 | Formulário de edição |
+| US-006 | Exclusão de oportunidades | RN-014, RN-021 | Exclusão com confirmação |
+| US-007 | Persistência local | RN-021 a RN-024, RN-031 a RN-033 | `localStorage` e sincronização entre abas |
+| US-008 | Exportação e importação | RN-025 a RN-030 | Gerenciamento de backups JSON |
+| US-009 | Indicadores gerenciais | RN-019 e RN-020 | Painel de indicadores |
 
-Não são requisitos implementados: criar contas, compartilhar vagas entre dispositivos, publicar anúncios, cadastrar candidatos, guardar currículos, acompanhar entrevistas ou registrar contratação. Para limites e decisões, consulte [Histórico e decisões](HISTORICO_E_DECISOES.md) e o [Guia técnico](GUIA_TECNICO.md).
+## Restrições de escopo
+
+As histórias descritas neste documento contemplam exclusivamente as funcionalidades implementadas na versão 2.0.
+
+Não fazem parte dos requisitos funcionais atuais:
+
+- Gerenciamento de usuários, contas ou autenticação.
+- Controle de permissões de acesso.
+- Cadastro e gerenciamento de candidatos.
+- Armazenamento e gerenciamento de currículos.
+- Gerenciamento de entrevistas e etapas de seleção.
+- Registro de aprovações e contratações.
+- Publicação de oportunidades em plataformas externas.
+- Compartilhamento e sincronização remota de dados.
+- Histórico de alterações dos registros.
+
+Qualquer implementação futura dessas funcionalidades deverá ser precedida de definição de requisitos, atualização das regras de negócio e revisão da documentação técnica.
+
+---
+
+**Controle de Vagas | Versão 2.0**
+
+Documento de especificação funcional destinado ao alinhamento entre produto, desenvolvimento e qualidade de software.
+
+Minha recomendação: mantenha esse padrão nos demais documentos: identificação, objetivo, regras relacionadas, critérios verificáveis, rastreabilidade e restrições de escopo. Isso dá unidade e aparência de documentação profissional de software.
