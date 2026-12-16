@@ -52,6 +52,7 @@ Abra `http://localhost:8000`. Esse servidor serve apenas os arquivos estáticos;
 - Indicadores por situação e percentual de oportunidades abertas.
 - Pesquisa textual e filtros por situação e modalidade de trabalho.
 - Etapas do processo, próxima ação e retorno esperado em cada oportunidade.
+- Data prevista para receber retorno sobre uma oportunidade.
 - Filtro por etapa e duplicação rápida de registros.
 - Exportação e importação de backup JSON com validação e confirmação de substituição.
 - Persistência local, sincronização entre abas da mesma origem e layout responsivo.

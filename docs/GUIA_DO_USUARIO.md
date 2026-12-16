@@ -65,8 +65,12 @@ O navegador valida os campos obrigatórios e respeita os limites de caracteres d
 | Modalidade de trabalho | Selecione presencial, híbrido ou remoto. |
 | Salário / faixa salarial | Informe o valor ou a faixa salarial, por exemplo, `R$ 4.000 a R$ 5.500`, `R$ 35 por hora` ou `A combinar`. Limite de 100 caracteres. |
 | Prazo para candidatura | Informe, opcionalmente, a data limite para candidatura utilizando o seletor de data. |
+| Retorno previsto para | Informe a data em que espera receber uma resposta sobre a oportunidade. |
 | Situação da vaga | Selecione aberta, em pausa ou encerrada. |
+| Etapa atual | Selecione a etapa em andamento no processo seletivo. |
+| Próxima ação | Anote o próximo passo, como agendar uma entrevista. Limite de 150 caracteres. |
 | Descrição da vaga | Apresente o contexto da oportunidade, os objetivos do cargo e as informações relevantes da função. Obrigatória. Limite de 3.000 caracteres. |
+| Resultado esperado da etapa | Registre o resultado que espera alcançar na etapa atual. Limite de 2.000 caracteres. |
 | Principais responsabilidades | Descreva as atividades e responsabilidades esperadas no dia a dia. Limite de 2.000 caracteres. |
 | Requisitos e qualificações | Informe experiências, conhecimentos, formação e habilidades desejadas. Limite de 2.000 caracteres. |
 | Benefícios | Registre os benefícios e as condições oferecidas pela empresa. Limite de 1.000 caracteres. |
@@ -89,6 +93,7 @@ Cada cartão de oportunidade apresenta um resumo com as principais informações
 - Cargo ou título da vaga.
 - Nome da empresa.
 - Plataforma onde a oportunidade foi encontrada, quando informada.
+- Data prevista para receber retorno, quando informada.
 - Área de atuação.
 - Tipo de contratação.
 - Modalidade de trabalho.
@@ -106,6 +111,7 @@ Nessa visualização, é possível consultar:
 - Benefícios.
 - Observações internas.
 - Plataforma onde a vaga foi encontrada.
+- Data prevista para receber retorno.
 - Prazo para candidatura.
 
 ### Editar uma vaga

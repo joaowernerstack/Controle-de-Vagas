@@ -59,6 +59,7 @@ const camposTexto = [
     "beneficios",
     "observacoes",
     "prazo",
+    "dataRetorno",
     "proximaAcao",
     "retornoEsperado"
 ];
@@ -75,6 +76,7 @@ const camposFormulario = {
     vacancyStatus: "status",
     vacancyStage: "etapa",
     vacancyNextAction: "proximaAcao",
+    vacancyReturnDate: "dataRetorno",
     vacancyExpectedResult: "retornoEsperado",
     vacancyDescription: "descricao",
     vacancyResponsibilities: "responsabilidades",
@@ -330,6 +332,7 @@ function criarCartao(vaga) {
     etapa.style.setProperty("--stage-progress", `${((etapaIndice + 1) / etapasValidas.length) * 100}%`);
     etapa.append(criarTexto("strong", "", "Etapa atual"), etapaTexto);
     if (vaga.proximaAcao) etapa.appendChild(criarTexto("small", "", `Próxima ação: ${vaga.proximaAcao}`));
+    if (vaga.dataRetorno) etapa.appendChild(criarTexto("small", "", `Retorno previsto para: ${formatarPrazo(vaga.dataRetorno)}`));
 
     const preview = criarTexto("p", "vacancy-description", vaga.descricao);
     const detalhes = document.createElement("details");
@@ -344,7 +347,8 @@ function criarCartao(vaga) {
     adicionarDetalhe(conteudoDetalhes, "Benefícios", vaga.beneficios);
     adicionarDetalhe(conteudoDetalhes, "Observações internas", vaga.observacoes);
     adicionarDetalhe(conteudoDetalhes, "Próxima ação", vaga.proximaAcao);
-    adicionarDetalhe(conteudoDetalhes, "Retorno esperado", vaga.retornoEsperado);
+    adicionarDetalhe(conteudoDetalhes, "Resultado esperado da etapa", vaga.retornoEsperado);
+    if (vaga.dataRetorno) adicionarDetalhe(conteudoDetalhes, "Retorno previsto para", formatarPrazo(vaga.dataRetorno));
     if (vaga.prazo) adicionarDetalhe(conteudoDetalhes, "Prazo para candidatura", formatarPrazo(vaga.prazo));
     detalhes.append(resumo, conteudoDetalhes);
 
@@ -384,7 +388,7 @@ function renderizarVagas() {
         const textoBusca = [
             vaga.titulo, vaga.empresa, vaga.area, vaga.local, vaga.salario,
             vaga.descricao, vaga.responsabilidades, vaga.requisitos, vaga.beneficios, vaga.observacoes,
-            vaga.proximaAcao, vaga.retornoEsperado, vaga.plataforma
+            vaga.proximaAcao, vaga.retornoEsperado, vaga.plataforma, vaga.dataRetorno
         ].join(" ").toLocaleLowerCase("pt-BR");
         return textoBusca.includes(pesquisa) &&
             (statusSelecionado === "todas" || vaga.status === statusSelecionado) &&

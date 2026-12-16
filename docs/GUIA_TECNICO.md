@@ -96,6 +96,7 @@ O armazenamento e o backup são uma lista JSON de objetos com este formato:
     "modalidade": "hibrido",
     "salario": "R$ 4.000 a R$ 5.500",
     "prazo": "2026-12-31",
+    "dataRetorno": "2026-12-30",
     "status": "aberta",
     "descricao": "Resumo e objetivo da oportunidade.",
     "responsabilidades": "Atividades esperadas no cargo.",
@@ -119,6 +120,7 @@ O armazenamento e o backup são uma lista JSON de objetos com este formato:
 | `modalidade` | string | Não | `presencial`, `hibrido` ou `remoto`. |
 | `salario` | string | Não | Texto livre, limite de 100 caracteres no formulário. |
 | `prazo` | string | Não | O formulário grava a data como produzida pelo input HTML `date` (`AAAA-MM-DD`) ou string vazia. |
+| `dataRetorno` | string | Não | Data prevista para receber retorno, no formato `AAAA-MM-DD` ou string vazia. |
 | `status` | string | Sim | `aberta`, `pausada` ou `encerrada`. |
 | `descricao` | string | Sim | Limite de 3.000 caracteres no formulário. |
 | `responsabilidades` | string | Não | Limite de 2.000 caracteres no formulário. |
@@ -126,7 +128,7 @@ O armazenamento e o backup são uma lista JSON de objetos com este formato:
 | `beneficios` | string | Não | Limite de 1.000 caracteres no formulário. |
 | `observacoes` | string | Não | Limite de 2.000 caracteres no formulário. |
 
-Os limites são atributos dos campos do formulário; a normalização de backup verifica tipos, campos principais, enums e IDs, mas não reaplica os limites de comprimento nem valida semanticamente o formato da data. Assim, backups gerados pela aplicação usam `AAAA-MM-DD`, mas a importação atualmente aceita qualquer string em `prazo`. Campos de texto opcionais ausentes em um backup são normalizados para string vazia. Se `contrato` ou `modalidade` estiverem ausentes, são usados `outro` e `presencial`, respectivamente.
+Os limites são atributos dos campos do formulário; a normalização de backup verifica tipos, campos principais, enums e IDs, mas não reaplica os limites de comprimento nem valida semanticamente o formato das datas. Assim, backups gerados pela aplicação usam `AAAA-MM-DD`, mas a importação atualmente aceita qualquer string em `prazo` e `dataRetorno`. Campos de texto opcionais ausentes em um backup são normalizados para string vazia. Se `contrato` ou `modalidade` estiverem ausentes, são usados `outro` e `presencial`, respectivamente.
 
 IDs são comparados como texto durante a validação: `1` e `"1"` são considerados o mesmo ID. Títulos iguais são permitidos.
 
